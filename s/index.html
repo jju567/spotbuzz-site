@@ -321,6 +321,9 @@
         </div>
         <div id="packer-status" class="packer-status"></div>
         <div id="packer-output" class="packer-output"></div>
+        <div id="packer-output-actions" class="actions" style="display:none; margin-top:10px;">
+          <button id="btn-copy-packed" class="btn btn-primary" type="button" onclick="copyPackedLink()">Copy SpotPack Link</button>
+        </div>
       </div>
     </section>
 
@@ -576,6 +579,7 @@
       document.getElementById('ai-dialog-cancel').textContent = t.aiDialogCancel;
       document.getElementById('ai-dialog-copy').textContent = t.aiDialogCopy;
       document.getElementById('btn-pack').textContent = t.packBtn;
+      document.getElementById('btn-copy-packed').textContent = t.copyBtn;
       document.getElementById('btn-copy-prompt').textContent = t.promptBtn;
       document.getElementById('btn-clear-json').textContent = t.clearBtn;
       renderGuide(t);
@@ -772,9 +776,11 @@
       var t = I18N[currentLang];
       var statusEl = document.getElementById('packer-status');
       var outEl = document.getElementById('packer-output');
+      var outActionsEl = document.getElementById('packer-output-actions');
       var rawText = (document.getElementById('json-input').value || '').trim();
       outEl.style.display = 'none';
       outEl.textContent = '';
+      if (outActionsEl) outActionsEl.style.display = 'none';
 
       if (!rawText) {
         statusEl.className = 'packer-status err';
@@ -809,6 +815,9 @@
         window.location.hash = hash;
         outEl.textContent = fullUrl;
         outEl.style.display = 'block';
+        if (outActionsEl) outActionsEl.style.display = 'flex';
+        var copyPackedBtn = document.getElementById('btn-copy-packed');
+        if (copyPackedBtn) copyPackedBtn.textContent = t.copyBtn;
         statusEl.className = fullUrl.length > 3500 ? 'packer-status err' : 'packer-status ok';
         statusEl.textContent = (fullUrl.length > 3500 ? t.packWarn : t.packOk)
           .replace('{n}', String(pack.p.length))
@@ -892,11 +901,24 @@
       });
     }
 
+    function copyPackedLink() {
+      var url = (document.getElementById('packer-output').textContent || '').trim();
+      if (!url) return;
+      copyTextToClipboard(url, function () {
+        var btn = document.getElementById('btn-copy-packed');
+        if (!btn) return;
+        btn.textContent = I18N[currentLang].copiedBtn;
+        setTimeout(function () { btn.textContent = I18N[currentLang].copyBtn; }, 2000);
+      });
+    }
+
     function clearPacker() {
       document.getElementById('json-input').value = '';
       document.getElementById('packer-status').textContent = '';
       document.getElementById('packer-output').style.display = 'none';
       document.getElementById('packer-output').textContent = '';
+      var outActionsEl = document.getElementById('packer-output-actions');
+      if (outActionsEl) outActionsEl.style.display = 'none';
     }
 
     function renderGuide(t) {
