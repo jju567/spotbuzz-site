@@ -104,11 +104,50 @@
       height: 290px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      margin-bottom: 16px;
+      margin-bottom: 8px;
       overflow: hidden;
       background: #0a1426;
       z-index: 1;
     }
+    .map-drag-hint {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin: 0 0 12px;
+    }
+    .spot-pin-wrap {
+      background: transparent;
+      border: none;
+    }
+    .spot-pin {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid #06131f;
+      background: #34d399;
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.7);
+      cursor: grab;
+    }
+    .spot-pin:active { cursor: grabbing; }
+    .spot-pin-warn {
+      background: #f59e0b;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.85);
+    }
+    .spot-pin-adj {
+      background: #22d3ee;
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.85);
+    }
+    .place-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      vertical-align: middle;
+    }
+    .badge-ok { background: rgba(52, 211, 153, 0.16); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.4); }
+    .badge-warn { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .badge-adj { background: rgba(34, 211, 238, 0.16); color: #22d3ee; border: 1px solid rgba(34, 211, 238, 0.4); }
     .place-item { cursor: pointer; }
     .place-item:hover .place-name { color: var(--accent); }
     .place-list { list-style: none; padding: 0; margin: 0; }
@@ -294,10 +333,13 @@
       <h1 id="pack-title">Loading SpotPack…</h1>
       <div id="pack-meta" class="meta"></div>
       <div id="pack-map" class="pack-map" style="display:none"></div>
+      <p id="map-drag-hint" class="map-drag-hint" style="display:none"></p>
+      <div id="verify-status" class="packer-status" style="margin-top:0; margin-bottom:10px; display:none"></div>
       <ul id="place-list" class="place-list"></ul>
       <div class="actions">
         <a id="btn-open-app" class="btn btn-primary" href="#" style="display:none">Open in SpotBuzz</a>
         <a id="btn-play" class="btn btn-play" href="https://play.google.com/store/apps/details?id=app.spotbuzz.android" target="_blank" rel="noopener noreferrer">Get on Google Play</a>
+        <button id="btn-verify-osm" class="btn btn-secondary" type="button" onclick="verifyCoordinatesOsm()" style="display:none">Verify Coordinates (OSM)</button>
         <button id="btn-copy" class="btn btn-secondary" type="button" onclick="copyLink()">Copy SpotPack Link</button>
         <button id="btn-dl" class="btn btn-secondary" type="button" onclick="downloadJson()" style="display:none">Download .json</button>
         <button id="btn-demo" class="btn btn-primary" type="button" onclick="loadDemo()" style="display:none">Load Demo: Oulu Top 10</button>
@@ -386,6 +428,16 @@
         aiDialogCancel: 'Cancel',
         aiDialogCopy: 'Copy Prompt',
         packBtn: 'Pack SpotPack Link',
+        verifyBtn: '🔍 Verify Coordinates (OSM)',
+        verifyStopBtn: 'Stop Check',
+        mapDragHint: 'Tip: Drag any pin on the map to adjust its exact spot — the link updates automatically.',
+        verifyProgress: 'Checking OSM {i} / {total}: {name}…',
+        verifyDone: 'OSM check done: {refined} fixed, {ok} verified, {warn} unverified (amber pins — drag on map to fix).',
+        verifyStopped: 'OSM check stopped ({i} / {total} checked).',
+        badgeOk: '✓ OSM',
+        badgeRefined: '✓ Fixed {m} m',
+        badgeWarn: '⚠ Check map',
+        badgeAdj: '📍 Adjusted',
         promptBtn: 'Copy AI Prompt',
         promptCopied: 'AI Prompt copied!',
         promptCopiedTopic: 'AI Prompt copied for "{topic}" — paste into ChatGPT, Gemini, or Claude!',
@@ -439,6 +491,16 @@
         aiDialogCancel: 'Peruuta',
         aiDialogCopy: 'Kopioi prompti',
         packBtn: 'Pakkaa SpotPack-linkki',
+        verifyBtn: '🔍 Tarkista koordinaatit (OSM)',
+        verifyStopBtn: 'Pysäytä tarkistus',
+        mapDragHint: 'Vinkki: Voit siirtää mitä tahansa pinniä kartalla raahaamalla — linkki päivittyy heti.',
+        verifyProgress: 'Tarkistetaan OSM {i} / {total}: {name}…',
+        verifyDone: 'OSM-tarkistus valmis: {refined} korjattu, {ok} kohdallaan, {warn} vahvistamaton (oranssit pinnit — raahaa kartalla kohdalleen).',
+        verifyStopped: 'OSM-tarkistus pysäytetty ({i} / {total} tarkistettu).',
+        badgeOk: '✓ OSM',
+        badgeRefined: '✓ Korjattu {m} m',
+        badgeWarn: '⚠ Tarkista kartalta',
+        badgeAdj: '📍 Siirretty',
         promptBtn: 'Kopioi AI-prompti',
         promptCopied: 'AI-prompti kopioitu!',
         promptCopiedTopic: 'AI-prompti kopioitu aiheelle "{topic}" — liitä se ChatGPT:hen, Geminiin tai Claudeen!',
@@ -469,26 +531,78 @@
 
     var currentLang = 'en';
     var currentPack = null;
+    var currentValidPlaces = [];
+    var currentMarkers = [];
+    var currentCircles = [];
+    var currentPlaceStatus = {};
+    var isVerifyingOsm = false;
+    var cancelOsmVerify = false;
     var packMap = null;
     var packMapLayer = null;
 
+    var GENERIC_VENUE_WORDS = {
+      the: 1, and: 1, of: 1, at: 1, in: 1, on: 1, by: 1, to: 1, for: 1,
+      bar: 1, pub: 1, inn: 1, hotel: 1, boutique: 1, cafe: 1, coffee: 1, restaurant: 1,
+      museum: 1, church: 1, cathedral: 1, park: 1, square: 1, street: 1, road: 1,
+      house: 1, hall: 1, centre: 1, center: 1, club: 1, shop: 1, store: 1, tour: 1,
+      ravintola: 1, hotelli: 1, kahvila: 1, puisto: 1, kirkko: 1, museo: 1, katu: 1, tie: 1, tori: 1
+    };
+
+    function createPinIcon(statusType) {
+      var cls = 'spot-pin';
+      if (statusType === 'warn') cls += ' spot-pin-warn';
+      else if (statusType === 'adj') cls += ' spot-pin-adj';
+      return L.divIcon({
+        className: 'spot-pin-wrap',
+        html: '<div class="' + cls + '"></div>',
+        iconSize: [16, 16],
+        iconAnchor: [8, 8],
+        popupAnchor: [0, -10]
+      });
+    }
+
+    function buildPopupNode(entry) {
+      var popupDiv = document.createElement('div');
+      var strong = document.createElement('strong');
+      strong.textContent = entry.n;
+      popupDiv.appendChild(strong);
+      if (entry.d) {
+        popupDiv.appendChild(document.createElement('br'));
+        var descSpan = document.createElement('span');
+        descSpan.textContent = entry.d;
+        popupDiv.appendChild(descSpan);
+      }
+      popupDiv.appendChild(document.createElement('br'));
+      var radSmall = document.createElement('small');
+      radSmall.textContent = entry.r + ' m';
+      popupDiv.appendChild(radSmall);
+      return popupDiv;
+    }
+
     function clearPackMap() {
       var mapEl = document.getElementById('pack-map');
+      var hintEl = document.getElementById('map-drag-hint');
       if (packMapLayer && packMap) {
         packMapLayer.clearLayers();
       }
-      if (mapEl) {
-        mapEl.style.display = 'none';
-      }
+      currentMarkers = [];
+      currentCircles = [];
+      if (mapEl) mapEl.style.display = 'none';
+      if (hintEl) hintEl.style.display = 'none';
     }
 
     function renderPackMap(validPlaces) {
       var mapEl = document.getElementById('pack-map');
+      var hintEl = document.getElementById('map-drag-hint');
       if (!mapEl || typeof L === 'undefined' || !validPlaces || !validPlaces.length) {
         clearPackMap();
         return [];
       }
       mapEl.style.display = 'block';
+      if (hintEl) {
+        hintEl.textContent = I18N[currentLang].mapDragHint;
+        hintEl.style.display = 'block';
+      }
       if (!packMap) {
         packMap = L.map(mapEl, { zoomControl: true, scrollWheelZoom: false });
         L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -501,44 +615,52 @@
       }
 
       var markers = [];
+      var circles = [];
       var bounds = [];
-      validPlaces.forEach(function (entry) {
+      validPlaces.forEach(function (entry, idx) {
         var r = entry.r;
-        L.circle([entry.la, entry.lo], {
+        var st = currentPlaceStatus[idx];
+        var circle = L.circle([entry.la, entry.lo], {
           radius: r,
-          color: '#22d3ee',
+          color: st && st.type === 'warn' ? '#f59e0b' : '#22d3ee',
           weight: 1.5,
-          fillColor: '#22d3ee',
+          fillColor: st && st.type === 'warn' ? '#f59e0b' : '#22d3ee',
           fillOpacity: 0.14
         }).addTo(packMapLayer);
 
-        var marker = L.circleMarker([entry.la, entry.lo], {
-          radius: 7,
-          color: '#06131f',
-          weight: 2,
-          fillColor: '#34d399',
-          fillOpacity: 1
+        var marker = L.marker([entry.la, entry.lo], {
+          draggable: true,
+          icon: createPinIcon(st ? st.type : 'default')
         }).addTo(packMapLayer);
+        marker.bindPopup(buildPopupNode(entry));
 
-        var popupDiv = document.createElement('div');
-        var strong = document.createElement('strong');
-        strong.textContent = entry.n;
-        popupDiv.appendChild(strong);
-        if (entry.d) {
-          popupDiv.appendChild(document.createElement('br'));
-          var descSpan = document.createElement('span');
-          descSpan.textContent = entry.d;
-          popupDiv.appendChild(descSpan);
-        }
-        popupDiv.appendChild(document.createElement('br'));
-        var radSmall = document.createElement('small');
-        radSmall.textContent = r + ' m';
-        popupDiv.appendChild(radSmall);
-        marker.bindPopup(popupDiv);
+        marker.on('drag', function () {
+          circle.setLatLng(marker.getLatLng());
+        });
+        marker.on('dragend', function () {
+          var pos = marker.getLatLng();
+          var newLa = Number(pos.lat.toFixed(6));
+          var newLo = Number(pos.lng.toFixed(6));
+          entry.la = newLa;
+          entry.lo = newLo;
+          if (currentPack && currentPack.p && currentPack.p[idx]) {
+            currentPack.p[idx].la = newLa;
+            currentPack.p[idx].lo = newLo;
+          }
+          currentPlaceStatus[idx] = { type: 'adj' };
+          marker.setIcon(createPinIcon('adj'));
+          circle.setStyle({ color: '#22d3ee', fillColor: '#22d3ee' });
+          updatePlaceRowUi(idx, entry);
+          syncPackToUrlAndInputs();
+        });
 
         markers.push(marker);
+        circles.push(circle);
         bounds.push([entry.la, entry.lo]);
       });
+
+      currentMarkers = markers;
+      currentCircles = circles;
 
       setTimeout(function () {
         if (!packMap) return;
@@ -551,6 +673,266 @@
         }
       }, 40);
       return markers;
+    }
+
+    function updatePlaceRowUi(idx, entry) {
+      var t = I18N[currentLang];
+      var link = document.getElementById('place-osm-' + idx);
+      if (link) {
+        link.href = 'https://www.openstreetmap.org/?mlat=' + entry.la.toFixed(6) + '&mlon=' + entry.lo.toFixed(6) + '#map=16/' + entry.la.toFixed(6) + '/' + entry.lo.toFixed(6);
+      }
+      var badge = document.getElementById('place-badge-' + idx);
+      var st = currentPlaceStatus[idx];
+      if (!badge) return;
+      if (!st) {
+        badge.style.display = 'none';
+        badge.textContent = '';
+        return;
+      }
+      badge.style.display = 'inline-block';
+      if (st.type === 'ok') {
+        badge.className = 'place-badge badge-ok';
+        badge.textContent = t.badgeOk;
+      } else if (st.type === 'refined') {
+        badge.className = 'place-badge badge-ok';
+        badge.textContent = t.badgeRefined.replace('{m}', String(st.deltaM || 0));
+      } else if (st.type === 'warn') {
+        badge.className = 'place-badge badge-warn';
+        badge.textContent = t.badgeWarn;
+      } else if (st.type === 'adj') {
+        badge.className = 'place-badge badge-adj';
+        badge.textContent = t.badgeAdj;
+      }
+    }
+
+    async function syncPackToUrlAndInputs() {
+      if (!currentPack || !currentValidPlaces.length) return;
+      var payload = {
+        v: 1,
+        t: String(currentPack.t || 'SpotBuzz'),
+        p: currentValidPlaces.map(function (entry) {
+          var item = { n: entry.n, la: Number(entry.la.toFixed(6)), lo: Number(entry.lo.toFixed(6)), r: entry.r };
+          if (entry.d) item.d = entry.d;
+          return item;
+        })
+      };
+      try {
+        var jsonStr = JSON.stringify(payload);
+        var jsonBytes = new TextEncoder().encode(jsonStr);
+        var cs = new CompressionStream('gzip');
+        var writer = cs.writable.getWriter();
+        writer.write(jsonBytes);
+        writer.close();
+        var compressedBuf = await new Response(cs.readable).arrayBuffer();
+        var b64url = bytesToB64Url(new Uint8Array(compressedBuf));
+        var hash = 'v1=' + b64url;
+        var base = window.location.origin + window.location.pathname;
+        var fullUrl = base + '#' + hash;
+
+        if (window.history && typeof window.history.replaceState === 'function') {
+          window.history.replaceState(null, '', '#' + hash);
+        }
+        var openBtn = document.getElementById('btn-open-app');
+        if (openBtn) openBtn.href = 'spotbuzz://s#' + hash;
+        var outEl = document.getElementById('packer-output');
+        var outActionsEl = document.getElementById('packer-output-actions');
+        if (outEl && outEl.style.display !== 'none') {
+          outEl.textContent = fullUrl;
+        }
+        var openPackedBtn = document.getElementById('btn-open-packed');
+        if (openPackedBtn) openPackedBtn.href = 'spotbuzz://s#' + hash;
+        if (outActionsEl && outEl && outEl.style.display !== 'none') {
+          outActionsEl.style.display = 'flex';
+        }
+        var jsonEl = document.getElementById('json-input');
+        if (jsonEl && jsonEl.value.trim()) {
+          jsonEl.value = JSON.stringify(payload, null, 2);
+        }
+      } catch (_) {}
+    }
+
+    function haversineMeters(lat1, lon1, lat2, lon2) {
+      var R = 6371000;
+      var toRad = Math.PI / 180;
+      var dLat = (lat2 - lat1) * toRad;
+      var dLon = (lon2 - lon1) * toRad;
+      var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(lat1 * toRad) * Math.cos(lat2 * toRad) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function normalizeMatchName(raw) {
+      return String(raw || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9\u00c0-\u024f\u0400-\u04ff\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]+/g, ' ')
+        .trim();
+    }
+
+    function coreTokens(norm) {
+      return norm.split(' ').filter(function (w) {
+        return w.length >= 3 && !GENERIC_VENUE_WORDS[w];
+      });
+    }
+
+    function namesMatchConfidently(placeName, candName) {
+      var a = normalizeMatchName(placeName);
+      var b = normalizeMatchName(candName);
+      if (a.length < 3 || b.length < 3) return false;
+      if (a === b) return true;
+      var ta = coreTokens(a);
+      var tb = coreTokens(b);
+      if (!ta.length || !tb.length) return b.indexOf(a) !== -1 || a.indexOf(b) !== -1;
+      for (var i = 0; i < ta.length; i++) {
+        for (var j = 0; j < tb.length; j++) {
+          if (ta[i] === tb[j]) return true;
+          if (ta[i].length >= 4 && tb[j].length >= 4 && (tb[j].indexOf(ta[i]) !== -1 || ta[i].indexOf(tb[j]) !== -1)) {
+            return true;
+          }
+        }
+      }
+      return false;
+    }
+
+    async function searchNominatimBounded(query, centerLat, centerLon, radiusKm) {
+      var latDelta = radiusKm / 111.32;
+      var cosLat = Math.max(Math.cos(centerLat * Math.PI / 180), 0.1);
+      var lonDelta = radiusKm / (111.32 * cosLat);
+      var minLon = Math.max(-180, centerLon - lonDelta).toFixed(4);
+      var maxLat = Math.min(90, centerLat + latDelta).toFixed(4);
+      var maxLon = Math.min(180, centerLon + lonDelta).toFixed(4);
+      var minLat = Math.max(-90, centerLat - latDelta).toFixed(4);
+      var url = 'https://nominatim.openstreetmap.org/search?q=' + encodeURIComponent(query) +
+        '&format=jsonv2&limit=6&bounded=1&viewbox=' + encodeURIComponent(minLon + ',' + maxLat + ',' + maxLon + ',' + minLat);
+      var resp = await fetch(url, { headers: { Accept: 'application/json' } });
+      if (!resp.ok) return [];
+      var arr = await resp.json();
+      return Array.isArray(arr) ? arr : [];
+    }
+
+    function pickBestOsmMatch(entry, candidates, maxDistM) {
+      var best = null;
+      var bestDist = Infinity;
+      for (var i = 0; i < candidates.length; i++) {
+        var c = candidates[i];
+        var la = Number(c.lat);
+        var lo = Number(c.lon);
+        if (!Number.isFinite(la) || !Number.isFinite(lo)) continue;
+        var candName = String(c.name || (c.display_name ? String(c.display_name).split(',')[0] : ''));
+        if (!namesMatchConfidently(entry.n, candName)) continue;
+        var d = haversineMeters(entry.la, entry.lo, la, lo);
+        if (d <= maxDistM && d < bestDist) {
+          bestDist = d;
+          best = { la: la, lo: lo, dist: d };
+        }
+      }
+      return best;
+    }
+
+    function sleepMs(ms) {
+      return new Promise(function (resolve) { setTimeout(resolve, ms); });
+    }
+
+    async function verifyCoordinatesOsm() {
+      var t = I18N[currentLang];
+      var btn = document.getElementById('btn-verify-osm');
+      var statusEl = document.getElementById('verify-status');
+      if (isVerifyingOsm) {
+        cancelOsmVerify = true;
+        return;
+      }
+      if (!currentValidPlaces.length) return;
+
+      isVerifyingOsm = true;
+      cancelOsmVerify = false;
+      if (btn) btn.textContent = t.verifyStopBtn;
+      if (statusEl) {
+        statusEl.style.display = 'block';
+        statusEl.className = 'packer-status';
+      }
+
+      var total = Math.min(currentValidPlaces.length, 30);
+      var packTitle = currentPack ? String(currentPack.t || '') : '';
+      var refinedCount = 0;
+      var okCount = 0;
+      var warnCount = 0;
+      var checked = 0;
+
+      for (var i = 0; i < total; i++) {
+        if (cancelOsmVerify) break;
+        var entry = currentValidPlaces[i];
+        if (statusEl) {
+          statusEl.textContent = I18N[currentLang].verifyProgress
+            .replace('{i}', String(i + 1))
+            .replace('{total}', String(total))
+            .replace('{name}', entry.n);
+        }
+        try {
+          var localCands = await searchNominatimBounded(entry.n, entry.la, entry.lo, 1.2);
+          var match = pickBestOsmMatch(entry, localCands, 1200);
+          if (!match && packTitle) {
+            await sleepMs(1150);
+            if (cancelOsmVerify) break;
+            var cityCands = await searchNominatimBounded(entry.n + ', ' + packTitle, entry.la, entry.lo, 15.0);
+            match = pickBestOsmMatch(entry, cityCands, 15000);
+          }
+
+          if (match && match.dist >= 15) {
+            entry.la = Number(match.la.toFixed(6));
+            entry.lo = Number(match.lo.toFixed(6));
+            if (currentPack && currentPack.p && currentPack.p[i]) {
+              currentPack.p[i].la = entry.la;
+              currentPack.p[i].lo = entry.lo;
+            }
+            currentPlaceStatus[i] = { type: 'refined', deltaM: Math.round(match.dist) };
+            if (currentMarkers[i]) {
+              currentMarkers[i].setLatLng([entry.la, entry.lo]);
+              currentMarkers[i].setIcon(createPinIcon('ok'));
+            }
+            if (currentCircles[i]) {
+              currentCircles[i].setLatLng([entry.la, entry.lo]);
+              currentCircles[i].setStyle({ color: '#22d3ee', fillColor: '#22d3ee' });
+            }
+            refinedCount++;
+          } else if (match) {
+            currentPlaceStatus[i] = { type: 'ok' };
+            if (currentMarkers[i]) currentMarkers[i].setIcon(createPinIcon('ok'));
+            if (currentCircles[i]) currentCircles[i].setStyle({ color: '#22d3ee', fillColor: '#22d3ee' });
+            okCount++;
+          } else {
+            currentPlaceStatus[i] = { type: 'warn' };
+            if (currentMarkers[i]) currentMarkers[i].setIcon(createPinIcon('warn'));
+            if (currentCircles[i]) currentCircles[i].setStyle({ color: '#f59e0b', fillColor: '#f59e0b' });
+            warnCount++;
+          }
+          updatePlaceRowUi(i, entry);
+        } catch (_) {
+          currentPlaceStatus[i] = { type: 'warn' };
+          updatePlaceRowUi(i, entry);
+          warnCount++;
+        }
+        checked++;
+        if (i < total - 1 && !cancelOsmVerify) {
+          await sleepMs(1150);
+        }
+      }
+
+      isVerifyingOsm = false;
+      if (btn) btn.textContent = I18N[currentLang].verifyBtn;
+      if (refinedCount > 0) {
+        await syncPackToUrlAndInputs();
+      }
+      if (statusEl) {
+        statusEl.className = warnCount > 0 ? 'packer-status err' : 'packer-status ok';
+        statusEl.textContent = cancelOsmVerify
+          ? I18N[currentLang].verifyStopped.replace('{i}', String(checked)).replace('{total}', String(total))
+          : I18N[currentLang].verifyDone
+              .replace('{refined}', String(refinedCount))
+              .replace('{ok}', String(okCount))
+              .replace('{warn}', String(warnCount));
+      }
     }
 
     function setLang(lang) {
@@ -566,6 +948,8 @@
       priv.href = t.privacyHref;
       document.getElementById('btn-open-app').textContent = t.openAppBtn;
       document.getElementById('btn-play').textContent = t.playBtn;
+      document.getElementById('btn-verify-osm').textContent = isVerifyingOsm ? t.verifyStopBtn : t.verifyBtn;
+      document.getElementById('map-drag-hint').textContent = t.mapDragHint;
       document.getElementById('btn-copy').textContent = t.copyBtn;
       document.getElementById('btn-dl').textContent = t.dlBtn;
       document.getElementById('btn-demo').textContent = t.demoBtn;
@@ -591,6 +975,9 @@
         for (var i = 0; i < mapLinks.length; i++) {
           mapLinks[i].textContent = t.mapLink;
         }
+        for (var j = 0; j < currentValidPlaces.length; j++) {
+          updatePlaceRowUi(j, currentValidPlaces[j]);
+        }
       } else {
         decodeSpotPack();
       }
@@ -611,11 +998,20 @@
       var metaEl = document.getElementById('pack-meta');
       var listEl = document.getElementById('place-list');
       var openBtn = document.getElementById('btn-open-app');
+      var verifyBtn = document.getElementById('btn-verify-osm');
+      var verifyStatusEl = document.getElementById('verify-status');
       var copyBtn = document.getElementById('btn-copy');
       var dlBtn = document.getElementById('btn-dl');
       var demoBtn = document.getElementById('btn-demo');
       listEl.innerHTML = '';
       currentPack = null;
+      currentValidPlaces = [];
+      currentPlaceStatus = {};
+      cancelOsmVerify = true;
+      if (verifyStatusEl) {
+        verifyStatusEl.style.display = 'none';
+        verifyStatusEl.textContent = '';
+      }
       clearPackMap();
 
       var hash = window.location.hash || '';
@@ -624,6 +1020,7 @@
         titleEl.textContent = t.emptyTitle;
         metaEl.textContent = t.emptyMeta;
         openBtn.style.display = 'none';
+        if (verifyBtn) verifyBtn.style.display = 'none';
         copyBtn.style.display = 'none';
         dlBtn.style.display = 'none';
         demoBtn.style.display = 'inline-flex';
@@ -631,6 +1028,7 @@
       }
       openBtn.href = 'spotbuzz://s#v1=' + match[1];
       openBtn.style.display = 'inline-flex';
+      if (verifyBtn) verifyBtn.style.display = 'inline-flex';
       copyBtn.style.display = 'inline-flex';
       demoBtn.style.display = 'none';
       try {
@@ -662,6 +1060,7 @@
           });
         });
 
+        currentValidPlaces = validPlaces;
         var markers = renderPackMap(validPlaces);
 
         validPlaces.forEach(function (entry, idx) {
@@ -672,6 +1071,11 @@
           var nameDiv = document.createElement('div');
           nameDiv.className = 'place-name';
           nameDiv.textContent = entry.n;
+          var badgeSpan = document.createElement('span');
+          badgeSpan.id = 'place-badge-' + idx;
+          badgeSpan.className = 'place-badge';
+          badgeSpan.style.display = 'none';
+          nameDiv.appendChild(badgeSpan);
           left.appendChild(nameDiv);
 
           var subDiv = document.createElement('div');
@@ -681,6 +1085,7 @@
           left.appendChild(subDiv);
 
           var link = document.createElement('a');
+          link.id = 'place-osm-' + idx;
           link.className = 'osm-link';
           link.target = '_blank';
           link.rel = 'noopener noreferrer';
