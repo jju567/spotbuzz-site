@@ -4,7 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SpotPack – SpotBuzz</title>
+  <meta name="description" content="Open this shared SpotPack place or travel list in SpotBuzz — offline GPS arrival alerts & walking radar." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SpotBuzz" />
+  <meta property="og:title" content="SpotPack – Shared Places for SpotBuzz" />
+  <meta property="og:description" content="Tap to preview on the map and import directly into SpotBuzz (offline GPS arrival alerts & walking radar)." />
+  <meta property="og:url" content="https://jju567.github.io/spotbuzz-site/s/" />
+  <meta property="og:image" content="https://jju567.github.io/spotbuzz-site/media/og-spotpack.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="500" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SpotPack – Shared Places for SpotBuzz" />
+  <meta name="twitter:description" content="Tap to preview on the map and import directly into SpotBuzz." />
+  <meta name="twitter:image" content="https://jju567.github.io/spotbuzz-site/media/og-spotpack.png" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   <style>
     :root {
       --bg: #070d19;
@@ -84,6 +99,18 @@
     }
     h1 { margin: 0 0 6px; font-size: 1.55rem; }
     .meta { color: var(--accent); font-size: 0.95rem; margin-bottom: 16px; }
+    .pack-map {
+      width: 100%;
+      height: 290px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      overflow: hidden;
+      background: #0a1426;
+      z-index: 1;
+    }
+    .place-item { cursor: pointer; }
+    .place-item:hover .place-name { color: var(--accent); }
     .place-list { list-style: none; padding: 0; margin: 0; }
     .place-item {
       display: flex;
@@ -210,6 +237,7 @@
     <section class="card">
       <h1 id="pack-title">Loading SpotPack…</h1>
       <div id="pack-meta" class="meta"></div>
+      <div id="pack-map" class="pack-map" style="display:none"></div>
       <ul id="place-list" class="place-list"></ul>
       <div class="actions">
         <a id="btn-open-app" class="btn btn-primary" href="#" style="display:none">Open in SpotBuzz</a>
@@ -241,6 +269,7 @@
     </section>
   </main>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>
     var DEMO_HASH = '#v1=H4sIADILCWsC_23Su26DMBQG4FexPHRCEQYMLlubJZV6iZpsVQcLrHIKsakvkaoo714HIjBtR4P86fz_8QkfcUkibHGJX1zn0F71iMQ4wj0u305Y-u97paFXXQdgwP_oOC5zuopJSm79SeEyoassp4k_aVyyOMK1v_XEdSss2n05rgUyllsn8DkayWfuuZbr0EtjwmYvviX54BF6Be8Frxp0gzr4aGyjnJm5PQirDpyH07G0mDVGkxGLr9iuAiErgdZCWj1DdyBVx2XvwFi1yDpbBRup5EqtwX6j3qedlFdlHV-GI4QlATFEDefZiloYq4FLX5UWwk7YZSsSWacOoFrQbbuYKytClrJ0yQ4rXXPbiFrzbjK30IL5PSHLspmiGVm2v7k0oqFCXFt_VyIwvqh6IjeuH0g_-WIJYXEFXZoPA2GW5T2ClFz-ma5IgqD5cPonqLGdQNqBNPPbcKDDh5HkwURjyCRUPn3LSMNRaAO1fxnv5x93Xee8JAMAAA';
     var I18N = {
@@ -312,6 +341,89 @@
 
     var currentLang = 'en';
     var currentPack = null;
+    var packMap = null;
+    var packMapLayer = null;
+
+    function clearPackMap() {
+      var mapEl = document.getElementById('pack-map');
+      if (packMapLayer && packMap) {
+        packMapLayer.clearLayers();
+      }
+      if (mapEl) {
+        mapEl.style.display = 'none';
+      }
+    }
+
+    function renderPackMap(validPlaces) {
+      var mapEl = document.getElementById('pack-map');
+      if (!mapEl || typeof L === 'undefined' || !validPlaces || !validPlaces.length) {
+        clearPackMap();
+        return [];
+      }
+      mapEl.style.display = 'block';
+      if (!packMap) {
+        packMap = L.map(mapEl, { zoomControl: true, scrollWheelZoom: false });
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+        }).addTo(packMap);
+        packMapLayer = L.layerGroup().addTo(packMap);
+      } else {
+        packMapLayer.clearLayers();
+      }
+
+      var markers = [];
+      var bounds = [];
+      validPlaces.forEach(function (entry) {
+        var r = entry.r;
+        L.circle([entry.la, entry.lo], {
+          radius: r,
+          color: '#22d3ee',
+          weight: 1.5,
+          fillColor: '#22d3ee',
+          fillOpacity: 0.14
+        }).addTo(packMapLayer);
+
+        var marker = L.circleMarker([entry.la, entry.lo], {
+          radius: 7,
+          color: '#06131f',
+          weight: 2,
+          fillColor: '#34d399',
+          fillOpacity: 1
+        }).addTo(packMapLayer);
+
+        var popupDiv = document.createElement('div');
+        var strong = document.createElement('strong');
+        strong.textContent = entry.n;
+        popupDiv.appendChild(strong);
+        if (entry.d) {
+          popupDiv.appendChild(document.createElement('br'));
+          var descSpan = document.createElement('span');
+          descSpan.textContent = entry.d;
+          popupDiv.appendChild(descSpan);
+        }
+        popupDiv.appendChild(document.createElement('br'));
+        var radSmall = document.createElement('small');
+        radSmall.textContent = r + ' m';
+        popupDiv.appendChild(radSmall);
+        marker.bindPopup(popupDiv);
+
+        markers.push(marker);
+        bounds.push([entry.la, entry.lo]);
+      });
+
+      setTimeout(function () {
+        if (!packMap) return;
+        packMap.invalidateSize();
+        if (bounds.length === 1) {
+          packMap.setView(bounds[0], 15);
+          if (markers[0]) markers[0].openPopup();
+        } else if (bounds.length > 1) {
+          packMap.fitBounds(bounds, { padding: [28, 28], maxZoom: 15 });
+        }
+      }, 40);
+      return markers;
+    }
 
     function setLang(lang) {
       currentLang = lang === 'fi' ? 'fi' : 'en';
@@ -360,6 +472,7 @@
       var demoBtn = document.getElementById('btn-demo');
       listEl.innerHTML = '';
       currentPack = null;
+      clearPackMap();
 
       var hash = window.location.hash || '';
       var match = hash.match(/v1=([A-Za-z0-9_-]+)/);
@@ -391,31 +504,54 @@
         titleEl.textContent = String(data.t || 'SpotBuzz SpotPack');
         metaEl.textContent = t.placesMeta.replace('{n}', String(data.p.length));
 
+        var validPlaces = [];
         data.p.slice(0, 100).forEach(function (item) {
           var la = Number(item.la);
           var lo = Number(item.lo);
           if (!Number.isFinite(la) || !Number.isFinite(lo)) return;
+          validPlaces.push({
+            n: String(item.n || 'Place'),
+            la: la,
+            lo: lo,
+            r: item.r ? Number(item.r) : 100,
+            d: item.d ? String(item.d) : ''
+          });
+        });
+
+        var markers = renderPackMap(validPlaces);
+
+        validPlaces.forEach(function (entry, idx) {
           var li = document.createElement('li');
           li.className = 'place-item';
 
           var left = document.createElement('div');
           var nameDiv = document.createElement('div');
           nameDiv.className = 'place-name';
-          nameDiv.textContent = String(item.n || 'Place');
+          nameDiv.textContent = entry.n;
           left.appendChild(nameDiv);
 
           var subDiv = document.createElement('div');
           subDiv.className = 'place-sub';
-          var radiusTxt = (item.r ? Number(item.r) : 100) + ' m';
-          subDiv.textContent = item.d ? (String(item.d) + ' • ' + radiusTxt) : radiusTxt;
+          var radiusTxt = entry.r + ' m';
+          subDiv.textContent = entry.d ? (entry.d + ' • ' + radiusTxt) : radiusTxt;
           left.appendChild(subDiv);
 
           var link = document.createElement('a');
           link.className = 'osm-link';
           link.target = '_blank';
           link.rel = 'noopener noreferrer';
-          link.href = 'https://www.openstreetmap.org/?mlat=' + la.toFixed(6) + '&mlon=' + lo.toFixed(6) + '#map=16/' + la.toFixed(6) + '/' + lo.toFixed(6);
+          link.href = 'https://www.openstreetmap.org/?mlat=' + entry.la.toFixed(6) + '&mlon=' + entry.lo.toFixed(6) + '#map=16/' + entry.la.toFixed(6) + '/' + entry.lo.toFixed(6);
           link.textContent = t.mapLink;
+          link.addEventListener('click', function (ev) { ev.stopPropagation(); });
+
+          li.addEventListener('click', function () {
+            if (packMap && markers[idx]) {
+              packMap.setView([entry.la, entry.lo], Math.max(packMap.getZoom(), 15), { animate: true });
+              markers[idx].openPopup();
+              var mapEl = document.getElementById('pack-map');
+              if (mapEl && mapEl.scrollIntoView) mapEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          });
 
           li.appendChild(left);
           li.appendChild(link);
