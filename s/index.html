@@ -252,6 +252,24 @@
       gap: 10px;
       margin-top: 14px;
     }
+    .guide-steps {
+      margin: 8px 0 14px;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .guide-steps li {
+      margin-bottom: 6px;
+    }
+    .guide-steps strong {
+      color: var(--text);
+    }
+    .guide-sub {
+      margin: 12px 0 4px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
   </style>
 </head>
 <body>
@@ -303,6 +321,20 @@
         </div>
         <div id="packer-status" class="packer-status"></div>
         <div id="packer-output" class="packer-output"></div>
+      </div>
+    </section>
+
+    <section class="card" id="guide-card">
+      <div class="packer-toggle" onclick="toggleGuide()">
+        <h2 id="guide-title">How to Use SpotPack &amp; AI Lists</h2>
+        <span id="guide-chevron" class="osm-link">▼</span>
+      </div>
+      <div id="guide-body" class="packer-body">
+        <div id="guide-ai-heading" class="guide-sub">1. Create a travel list with AI (30 seconds)</div>
+        <ol id="guide-ai-steps" class="guide-steps"></ol>
+        <div id="guide-open-heading" class="guide-sub">2. Open a SpotPack link in SpotBuzz</div>
+        <ol id="guide-open-steps" class="guide-steps"></ol>
+        <p id="guide-privacy-tip" class="note" style="margin-bottom:0;"></p>
       </div>
     </section>
   </main>
@@ -359,6 +391,21 @@
         packOk: 'Packed {n} places • URL length: {len} / 3500 chars',
         packWarn: 'Packed {n} places • URL length: {len} chars (over 3500 chars — consider splitting into fewer places).',
         packErr: 'Invalid JSON: ',
+        guideTitle: 'How to Use SpotPack & AI Lists',
+        guideAiHeading: '1. Create a travel list with AI (30 seconds)',
+        guideAiSteps: [
+          ['Copy AI Prompt:', 'Tap "Copy AI Prompt" above, type your city, area, or route (e.g. Lisbon cafés or Tokyo ramen), and copy.'],
+          ['Generate with AI:', 'Paste the prompt into ChatGPT, Gemini, or Claude and copy the JSON code block it returns.'],
+          ['Pack & preview:', 'Paste the JSON into the box above and tap "Pack SpotPack Link" — all places and alert circles appear immediately on the map.'],
+          ['Open or share:', 'Tap "Open in SpotBuzz" to import directly into the app, or "Copy SpotPack Link" to send it via WhatsApp or Signal.']
+        ],
+        guideOpenHeading: '2. Open a received SpotPack link',
+        guideOpenSteps: [
+          ['Preview on the map:', 'Tap any place in the list to zoom in and inspect its alert radius.'],
+          ['Import in one tap:', 'Tap "Open in SpotBuzz" (or install the app from Google Play first). SpotBuzz also verifies AI coordinates automatically against OpenStreetMap.'],
+          ['Alternative import:', 'You can also tap "Copy SpotPack Link" -> SpotBuzz -> Travel -> Maps Link -> Paste, or download .json and import it via Import File.']
+        ],
+        guidePrivacyTip: '100% private & zero-server: Your places are compressed directly inside the URL fragment (#v1=...) in your browser — nothing is uploaded to any server.',
         aiPrompt: 'Create a ready-to-use SpotPack place list for the SpotBuzz app about:\n[TOPIC / CITY / ROUTE]\n\nReturn valid JSON using this exact SpotPack v1 schema:\n{\n  "v": 1,\n  "t": "Short pack title (max 50 chars)",\n  "p": [\n    {\n      "n": "Place name",\n      "la": 65.0121,\n      "lo": 25.4651,\n      "r": 100,\n      "d": "Short, engaging description & history for TTS voice alerts (1-2 sentences, plain text)."\n    }\n  ]\n}\n\nRules:\n- "p": 8-20 places with accurate WGS84 coordinates (never 0.0, 0.0).\n- IMPORTANT: Verify every place coordinate via web search / OpenStreetMap / Google Maps (5-6 decimals, exact building pin — never guess coordinates from memory).\n- "r": integer radius in meters (50-2000; 80-150 for walking, 500-1500 for driving).\n- "d": plain text only (no HTML/markdown, max 180 chars).\n- Output the JSON as one clean code block (no comments inside JSON).\n- Right after the JSON code block, tell the user how to use it:\n  1. Copy the JSON above.\n  2. Open SpotBuzz -> tap "Maps Link" (Import link or SpotPack) -> paste the JSON -> tap "Import".\n  3. Or paste it at https://jju567.github.io/spotbuzz-site/s/ to pack it into a shareable link.'
       },
       fi: {
@@ -397,6 +444,21 @@
         packOk: 'Pakattu {n} kohdetta • Linkin pituus: {len} / 3500 merkkiä',
         packWarn: 'Pakattu {n} kohdetta • Linkin pituus: {len} merkkiä (yli 3500 merkkiä — harkitse listan pilkkomista).',
         packErr: 'Virheellinen JSON: ',
+        guideTitle: 'Käyttöohjeet: SpotPack & AI-matkalistat',
+        guideAiHeading: '1. Luo oma matkalista tekoälyllä (30 sekuntia)',
+        guideAiSteps: [
+          ['Kopioi AI-prompti:', 'Paina yllä "Kopioi AI-prompti", kirjoita kaupunki, alue tai reitti (esim. Tallinnan vanhakaupunki) ja kopioi.'],
+          ['Generoi tekoälyllä:', 'Liitä prompti ChatGPT:hen, Geminiin tai Claudeen ja kopioi sen tuottama JSON-koodilohko.'],
+          ['Pakkaa ja esikatsele:', 'Liitä JSON yllä olevaan kenttään ja paina "Pakkaa SpotPack-linkki" — kaikki kohteet ja hälytyssäteet piirtyvät heti kartalle.'],
+          ['Avaa tai jaa:', 'Paina "Avaa SpotBuzzissa" tuodaksesi listan suoraan sovellukseen, tai "Kopioi SpotPack-linkki" ja lähetä se WhatsAppissa tai Signalissa.']
+        ],
+        guideOpenHeading: '2. Saamasi SpotPack-linkin avaaminen',
+        guideOpenSteps: [
+          ['Esikatsele kartalla:', 'Napauta mitä tahansa paikkaa listalta kohdistaaksesi kartan ja nähdäksesi hälytyssäteen.'],
+          ['Tuo yhdellä napautuksella:', 'Paina "Avaa SpotBuzzissa" (tai lataa sovellus ensin Google Playsta). SpotBuzz tarkistaa AI-listojen koordinaatit automaattisesti OpenStreetMapista.'],
+          ['Vaihtoehtoinen tuonti:', 'Voit myös kopioida linkin → SpotBuzz → Matkat → Maps-linkki → Liitä, tai ladata .json-tiedoston ja tuoda sen kohdasta Tuo tiedosto.']
+        ],
+        guidePrivacyTip: '100 % yksityinen (Zero-Server): Paikkasi pakataan selaimessa suoraan linkin loppuosaan (#v1=...) — mitään ei lähetetä millekään palvelimelle.',
         aiPrompt: 'Luo SpotBuzz-sovellukselle valmis SpotPack-kohdelista aiheesta:\n[AIHE / KAUPUNKI / REITTI]\n\nPalauta validi JSON täsmälleen tällä SpotPack v1 -rakenteella:\n{\n  "v": 1,\n  "t": "Paketin lyhyt nimi (max 50 merkkiä)",\n  "p": [\n    {\n      "n": "Kohteen nimi",\n      "la": 59.4370,\n      "lo": 24.7454,\n      "r": 100,\n      "d": "Lyhyt, kiinnostava kuvaus ja historia ääneen luettavaksi (1–2 lausetta, pelkkä teksti)."\n    }\n  ]\n}\n\nSäännöt:\n- "p": 8–20 kohdetta tarkoilla WGS84-koordinaateilla (ei 0.0, 0.0).\n- TÄRKEÄÄ: Tarkista jokaisen kohteen koordinaatit verkkohaulla / OpenStreetMapista / Google Mapsista (5–6 desimaalia, tarkka rakennus — älä koskaan arvaa koordinaatteja ulkomuistista).\n- "r": hälytyssäde metreinä (50–2000; kävelyyn 80–150, automatkalle 500–1500).\n- "d": pelkkää tekstiä ilman HTML-tageja tai markdownia (max 180 merkkiä).\n- Tulosta JSON yhtenä siistinä koodilohkona (ei kommentteja JSON:n sisällä).\n- Kerro heti koodilohkon jälkeen lyhyesti käyttäjälle, mitä sillä tehdään:\n  1. Kopioi yllä oleva JSON.\n  2. Avaa SpotBuzz -> paina "Maps-linkki" (Tuo linkki tai SpotPack) -> liitä JSON -> paina "Tuo".\n  3. Tai liitä JSON sivulle https://jju567.github.io/spotbuzz-site/s/ pakataksesi sen jaettavaksi linkiksi.'
       }
     };
@@ -516,6 +578,7 @@
       document.getElementById('btn-pack').textContent = t.packBtn;
       document.getElementById('btn-copy-prompt').textContent = t.promptBtn;
       document.getElementById('btn-clear-json').textContent = t.clearBtn;
+      renderGuide(t);
       if (currentPack) {
         document.getElementById('pack-meta').textContent = t.placesMeta.replace('{n}', String(currentPack.p.length));
         var mapLinks = document.querySelectorAll('#place-list .osm-link');
@@ -834,6 +897,37 @@
       document.getElementById('packer-status').textContent = '';
       document.getElementById('packer-output').style.display = 'none';
       document.getElementById('packer-output').textContent = '';
+    }
+
+    function renderGuide(t) {
+      document.getElementById('guide-title').textContent = t.guideTitle;
+      document.getElementById('guide-ai-heading').textContent = t.guideAiHeading;
+      document.getElementById('guide-open-heading').textContent = t.guideOpenHeading;
+      document.getElementById('guide-privacy-tip').textContent = t.guidePrivacyTip;
+      fillGuideSteps('guide-ai-steps', t.guideAiSteps);
+      fillGuideSteps('guide-open-steps', t.guideOpenSteps);
+    }
+
+    function fillGuideSteps(listId, steps) {
+      var ol = document.getElementById(listId);
+      if (!ol) return;
+      ol.innerHTML = '';
+      steps.forEach(function (pair) {
+        var li = document.createElement('li');
+        var strong = document.createElement('strong');
+        strong.textContent = pair[0] + ' ';
+        li.appendChild(strong);
+        li.appendChild(document.createTextNode(pair[1]));
+        ol.appendChild(li);
+      });
+    }
+
+    function toggleGuide() {
+      var body = document.getElementById('guide-body');
+      var chev = document.getElementById('guide-chevron');
+      var hidden = body.style.display === 'none';
+      body.style.display = hidden ? 'block' : 'none';
+      chev.textContent = hidden ? '▼' : '▶';
     }
 
     function togglePacker() {
