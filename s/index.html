@@ -322,7 +322,8 @@
         <div id="packer-status" class="packer-status"></div>
         <div id="packer-output" class="packer-output"></div>
         <div id="packer-output-actions" class="actions" style="display:none; margin-top:10px;">
-          <button id="btn-copy-packed" class="btn btn-primary" type="button" onclick="copyPackedLink()">Copy SpotPack Link</button>
+          <a id="btn-open-packed" class="btn btn-primary" href="#">Open in SpotBuzz</a>
+          <button id="btn-copy-packed" class="btn btn-secondary" type="button" onclick="copyPackedLink()">Copy SpotPack Link</button>
         </div>
       </div>
     </section>
@@ -579,6 +580,7 @@
       document.getElementById('ai-dialog-cancel').textContent = t.aiDialogCancel;
       document.getElementById('ai-dialog-copy').textContent = t.aiDialogCopy;
       document.getElementById('btn-pack').textContent = t.packBtn;
+      document.getElementById('btn-open-packed').textContent = t.openAppBtn;
       document.getElementById('btn-copy-packed').textContent = t.copyBtn;
       document.getElementById('btn-copy-prompt').textContent = t.promptBtn;
       document.getElementById('btn-clear-json').textContent = t.clearBtn;
@@ -816,6 +818,11 @@
         outEl.textContent = fullUrl;
         outEl.style.display = 'block';
         if (outActionsEl) outActionsEl.style.display = 'flex';
+        var openPackedBtn = document.getElementById('btn-open-packed');
+        if (openPackedBtn) {
+          openPackedBtn.href = 'spotbuzz://s#' + hash;
+          openPackedBtn.textContent = t.openAppBtn;
+        }
         var copyPackedBtn = document.getElementById('btn-copy-packed');
         if (copyPackedBtn) copyPackedBtn.textContent = t.copyBtn;
         statusEl.className = fullUrl.length > 3500 ? 'packer-status err' : 'packer-status ok';
