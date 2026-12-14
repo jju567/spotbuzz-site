@@ -132,22 +132,32 @@
     .osm-link:hover { text-decoration: underline; }
     .actions {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
+      align-items: center;
       margin-top: 18px;
     }
     .btn {
-      display: inline-block;
-      padding: 11px 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 10px 16px;
       border-radius: 10px;
+      font-family: inherit;
       font-weight: 600;
+      line-height: 1.2;
       text-decoration: none;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       cursor: pointer;
-      border: none;
+      border: 1px solid transparent;
+      white-space: nowrap;
     }
     .btn-primary { background: var(--accent); color: #06131f; }
-    .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-play { background: rgba(52, 211, 153, 0.14); color: var(--accent-green); border-color: rgba(52, 211, 153, 0.45); }
+    .btn-play:hover { background: rgba(52, 211, 153, 0.24); }
+    .btn-secondary { background: transparent; color: var(--text); border-color: var(--border); }
     .note { color: var(--muted); font-size: 0.86rem; margin-top: 14px; }
     .spotpack-explainer {
       background: rgba(34, 211, 238, 0.08);
@@ -241,6 +251,7 @@
       <ul id="place-list" class="place-list"></ul>
       <div class="actions">
         <a id="btn-open-app" class="btn btn-primary" href="#" style="display:none">Open in SpotBuzz</a>
+        <a id="btn-play" class="btn btn-play" href="https://play.google.com/store/apps/details?id=app.spotbuzz.android" target="_blank" rel="noopener noreferrer">Get on Google Play</a>
         <button id="btn-copy" class="btn btn-secondary" type="button" onclick="copyLink()">Copy SpotPack Link</button>
         <button id="btn-dl" class="btn btn-secondary" type="button" onclick="downloadJson()" style="display:none">Download .json</button>
         <button id="btn-demo" class="btn btn-primary" type="button" onclick="loadDemo()" style="display:none">Load Demo: Oulu Top 10</button>
@@ -286,6 +297,7 @@
         copyBtn: 'Copy SpotPack Link',
         copiedBtn: 'Copied!',
         openAppBtn: 'Open in SpotBuzz',
+        playBtn: 'Get on Google Play',
         dlBtn: 'Download .json',
         demoBtn: 'Load Demo: Oulu Top 10',
         aboutBtn: 'About SpotBuzz',
@@ -318,6 +330,7 @@
         copyBtn: 'Kopioi SpotPack-linkki',
         copiedBtn: 'Kopioitu!',
         openAppBtn: 'Avaa SpotBuzzissa',
+        playBtn: 'Lataa Google Playsta',
         dlBtn: 'Lataa .json',
         demoBtn: 'Lataa demo: Oulu Top 10',
         aboutBtn: 'Tietoa SpotBuzzista',
@@ -437,6 +450,7 @@
       priv.textContent = t.privacy;
       priv.href = t.privacyHref;
       document.getElementById('btn-open-app').textContent = t.openAppBtn;
+      document.getElementById('btn-play').textContent = t.playBtn;
       document.getElementById('btn-copy').textContent = t.copyBtn;
       document.getElementById('btn-dl').textContent = t.dlBtn;
       document.getElementById('btn-demo').textContent = t.demoBtn;
@@ -449,7 +463,15 @@
       document.getElementById('btn-pack').textContent = t.packBtn;
       document.getElementById('btn-copy-prompt').textContent = t.promptBtn;
       document.getElementById('btn-clear-json').textContent = t.clearBtn;
-      decodeSpotPack();
+      if (currentPack) {
+        document.getElementById('pack-meta').textContent = t.placesMeta.replace('{n}', String(currentPack.p.length));
+        var mapLinks = document.querySelectorAll('#place-list .osm-link');
+        for (var i = 0; i < mapLinks.length; i++) {
+          mapLinks[i].textContent = t.mapLink;
+        }
+      } else {
+        decodeSpotPack();
+      }
     }
 
     function b64UrlToBytes(b64url) {
@@ -482,12 +504,12 @@
         openBtn.style.display = 'none';
         copyBtn.style.display = 'none';
         dlBtn.style.display = 'none';
-        demoBtn.style.display = 'inline-block';
+        demoBtn.style.display = 'inline-flex';
         return;
       }
       openBtn.href = 'spotbuzz://s#v1=' + match[1];
-      openBtn.style.display = 'inline-block';
-      copyBtn.style.display = 'inline-block';
+      openBtn.style.display = 'inline-flex';
+      copyBtn.style.display = 'inline-flex';
       demoBtn.style.display = 'none';
       try {
         var compressed = b64UrlToBytes(match[1]);
@@ -500,7 +522,7 @@
         if (data.v !== 1 || !Array.isArray(data.p)) throw new Error('Invalid format');
 
         currentPack = data;
-        dlBtn.style.display = 'inline-block';
+        dlBtn.style.display = 'inline-flex';
         titleEl.textContent = String(data.t || 'SpotBuzz SpotPack');
         metaEl.textContent = t.placesMeta.replace('{n}', String(data.p.length));
 
