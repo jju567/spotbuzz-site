@@ -15,6 +15,7 @@
       --accent-soft: #cffafe;
       --accent-fg: #164e63;
       --success: #059669;
+      --danger: #dc2626;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -27,6 +28,7 @@
         --accent-soft: #164e63;
         --accent-fg: #cffafe;
         --success: #34d399;
+        --danger: #f87171;
       }
     }
     * { box-sizing: border-box; }
@@ -144,14 +146,80 @@
       text-decoration: line-through;
       color: var(--muted);
     }
-    .note {
-      background: var(--accent-soft);
-      color: var(--accent-fg);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-top: 20px;
+    .feedback-box {
+      margin-top: 28px;
+      padding: 18px 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .feedback-box h2 {
+      margin-top: 0;
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 600px) {
+      .field-row { grid-template-columns: 1fr; }
+    }
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
       font-size: 0.95rem;
     }
+    .field textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--card);
+      color: var(--text);
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+    .status-msg {
+      margin-top: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      min-height: 1.4em;
+    }
+    .status-ok { color: var(--success); }
+    .status-err { color: var(--danger); }
+    .hp-field { display: none !important; }
     [data-lang="en"] { display: none; }
     body.en [data-lang="fi"] { display: none; }
     body.en [data-lang="en"] { display: block; }
@@ -173,11 +241,11 @@
 
     <div data-lang="fi">
       <h1>📍 SpotBuzz / ReissuTutka – Testikäyttäjän opas</h1>
-      <p class="lead">Tarkistuslista testikäyttäjälle: käy läpi keskeiset ominaisuudet kotona, kävellen ja autossa. Valinnat tallentuvat automaattisesti selaimeesi.</p>
+      <p class="lead">Tarkistuslista testikäyttäjälle: käy läpi keskeiset ominaisuudet kotona, kävellen ja autossa. Valinnat ja kommentit tallentuvat automaattisesti selaimeesi, ja voit lähettää raportin lopussa suoraan kehittäjälle.</p>
     </div>
     <div data-lang="en">
       <h1>📍 SpotBuzz / ReissuTutka – Tester Guide</h1>
-      <p class="lead">Interactive checklist for testers: verify core features at home, walking, and driving. Your progress is saved automatically in your browser.</p>
+      <p class="lead">Interactive checklist for testers: verify core features at home, walking, and driving. Your progress and comments are saved automatically in your browser, and you can submit the report directly to the developer at the bottom.</p>
     </div>
 
     <div class="progress-wrap">
@@ -245,10 +313,6 @@
         <li><label class="item"><input type="checkbox" data-id="fi-7-1"><span class="txt"><strong>Kävelytutka lukitusnäytöllä:</strong> Kytke päälle, lukitse näyttö ja tarkista suuntanuoli + etäisyys. Sammuta <em>Lopeta</em>-napista.</span></label></li>
         <li><label class="item"><input type="checkbox" data-id="fi-7-2"><span class="txt"><strong>Taustaloki &amp; akkutilastot:</strong> Tarkista <em>Asetukset → Lisää → Taustaloki</em> ja anonymisoidun tukilokin vienti.</span></label></li>
       </ul>
-
-      <div class="note">
-        <strong>Bugitilanteessa kirjaa ylös:</strong> 1) Puhelimen malli ja Android-versio, 2) mitä teit ja missä tilassa sovellus oli, 3) mitä odotit vs. mitä tapahtui, sekä 4) anonymisoitu tukiloki Taustalokista.
-      </div>
     </div>
 
     <div data-lang="en">
@@ -305,17 +369,66 @@
         <li><label class="item"><input type="checkbox" data-id="en-7-1"><span class="txt"><strong>Walk radar on lock screen:</strong> Enable, lock screen, verify live arrow + distance, and stop via notification <em>Stop</em>.</span></label></li>
         <li><label class="item"><input type="checkbox" data-id="en-7-2"><span class="txt"><strong>Background log &amp; battery stats:</strong> Check <em>Settings → More → Background log</em> and anonymized log export.</span></label></li>
       </ul>
-
-      <div class="note">
-        <strong>When reporting a bug, include:</strong> 1) Phone model &amp; Android version, 2) what you did &amp; app state, 3) expected vs. actual behavior, and 4) anonymized support log from Background log.
-      </div>
     </div>
+
+    <section class="feedback-box">
+      <h2>
+        <span data-lang="fi">8. Kommentit &amp; Testiraportin lähetys</span>
+        <span data-lang="en">8. Comments &amp; Submit Test Report</span>
+      </h2>
+      <form id="reportForm" onsubmit="submitReport(event)">
+        <input type="checkbox" name="botcheck" id="botcheck" class="hp-field" tabindex="-1" autocomplete="off" />
+        <div class="field-row">
+          <div class="field">
+            <label for="testerName">
+              <span data-lang="fi">Nimi / nimimerkki (valinnainen)</span>
+              <span data-lang="en">Name / nickname (optional)</span>
+            </label>
+            <input type="text" id="testerName" placeholder="esim. Matti / Tester" />
+          </div>
+          <div class="field">
+            <label for="deviceInfo">
+              <span data-lang="fi">Puhelimen malli &amp; Android-versio</span>
+              <span data-lang="en">Phone model &amp; Android version</span>
+            </label>
+            <input type="text" id="deviceInfo" placeholder="esim. Samsung S23 / Android 15" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="comments">
+            <span data-lang="fi">Kommentit, huomiot ja mahdolliset bugit</span>
+            <span data-lang="en">Comments, observations &amp; any bugs found</span>
+          </label>
+          <textarea id="comments" placeholder="Mikä toimi hyvin? Mikä tökki tai jäi epäselväksi?"></textarea>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary" id="btnSubmit">
+            <span data-lang="fi">📤 Lähetä raportti kehittäjälle</span>
+            <span data-lang="en">📤 Send report to developer</span>
+          </button>
+          <button type="button" class="btn" onclick="copyReport()">
+            <span data-lang="fi">📋 Kopioi leikepöydälle</span>
+            <span data-lang="en">📋 Copy to clipboard</span>
+          </button>
+          <button type="button" class="btn" onclick="downloadReport()">
+            <span data-lang="fi">💾 Lataa (.txt)</span>
+            <span data-lang="en">💾 Download (.txt)</span>
+          </button>
+        </div>
+        <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
+      </form>
+    </section>
   </main>
 
   <script>
+    const WEB3FORMS_KEY = "7fa0d6e1-8a96-4fdb-9f2c-aa5ad2ed8692";
     const STORAGE_KEY = "spotbuzz_testing_checks_v1";
+    const META_KEY = "spotbuzz_testing_meta_v1";
     const LANG_KEY = "spotbuzz_testing_lang_v1";
 
+    function currentLang() {
+      return document.body.classList.contains("en") ? "en" : "fi";
+    }
     function loadState() {
       try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
       catch { return {}; }
@@ -323,8 +436,19 @@
     function saveState(state) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
+    function loadMeta() {
+      try { return JSON.parse(localStorage.getItem(META_KEY) || "{}"); }
+      catch { return {}; }
+    }
+    function saveMeta() {
+      localStorage.setItem(META_KEY, JSON.stringify({
+        testerName: document.getElementById("testerName").value,
+        deviceInfo: document.getElementById("deviceInfo").value,
+        comments: document.getElementById("comments").value,
+      }));
+    }
     function updateProgress() {
-      const lang = document.body.classList.contains("en") ? "en" : "fi";
+      const lang = currentLang();
       const boxes = document.querySelectorAll(`[data-lang="${lang}"] input[type="checkbox"]`);
       let done = 0;
       boxes.forEach(cb => {
@@ -345,12 +469,102 @@
     }
     function resetChecks() {
       localStorage.removeItem(STORAGE_KEY);
-      document.querySelectorAll('input[type="checkbox"]').forEach(cb => { cb.checked = false; });
+      document.querySelectorAll('ul.checklist input[type="checkbox"]').forEach(cb => { cb.checked = false; });
       updateProgress();
+    }
+    function buildReportData() {
+      const lang = currentLang();
+      const boxes = document.querySelectorAll(`[data-lang="${lang}"] input[type="checkbox"]`);
+      const checked = [];
+      const unchecked = [];
+      boxes.forEach(cb => {
+        const txt = cb.closest("label.item").querySelector(".txt").textContent.trim();
+        if (cb.checked) checked.push(`[x] ${txt}`);
+        else unchecked.push(`[ ] ${txt}`);
+      });
+      const testerName = document.getElementById("testerName").value.trim() || "-";
+      const deviceInfo = document.getElementById("deviceInfo").value.trim() || "-";
+      const comments = document.getElementById("comments").value.trim() || "-";
+      const progress = `${checked.length} / ${boxes.length}`;
+      const text = [
+        `SpotBuzz / ReissuTutka – Testiraportti (${lang.toUpperCase()})`,
+        `Testaaja: ${testerName}`,
+        `Laite: ${deviceInfo}`,
+        `Edistyminen: ${progress}`,
+        ``,
+        `Kommentit:`,
+        comments,
+        ``,
+        `Testatut (${checked.length}):`,
+        ...(checked.length ? checked : ["-"]),
+        ``,
+        `Testaamatta (${unchecked.length}):`,
+        ...(unchecked.length ? unchecked : ["-"]),
+      ].join("\n");
+      return { lang, testerName, deviceInfo, comments, progress, checked, unchecked, text };
+    }
+    function showStatus(msg, ok) {
+      const el = document.getElementById("statusMsg");
+      el.textContent = msg;
+      el.className = "status-msg " + (ok ? "status-ok" : "status-err");
+    }
+    async function copyReport() {
+      const { text } = buildReportData();
+      try {
+        await navigator.clipboard.writeText(text);
+        showStatus(currentLang() === "fi" ? "✅ Raportti kopioitu leikepöydälle!" : "✅ Report copied to clipboard!", true);
+      } catch {
+        showStatus(currentLang() === "fi" ? "⚠️ Kopiointi ei onnistunut — käytä Lataa (.txt) -nappia." : "⚠️ Copy failed — please use Download (.txt).", false);
+      }
+    }
+    function downloadReport() {
+      const { text } = buildReportData();
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `spotbuzz-test-report-${new Date().toISOString().slice(0, 10)}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+    async function submitReport(event) {
+      event.preventDefault();
+      if (document.getElementById("botcheck").checked) return;
+      const lang = currentLang();
+      const data = buildReportData();
+      const btn = document.getElementById("btnSubmit");
+      btn.disabled = true;
+      showStatus(lang === "fi" ? "Lähetetään raporttia..." : "Sending report...", true);
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject: `SpotBuzz Testiraportti (${data.progress}) – ${data.deviceInfo}`,
+            from_name: data.testerName,
+            device: data.deviceInfo,
+            progress: data.progress,
+            comments: data.comments,
+            report: data.text,
+            botcheck: false,
+          }),
+        });
+        const json = await res.json();
+        if (res.ok && json.success) {
+          showStatus(lang === "fi" ? "✅ Kiitos! Raportti ja kommentit lähetettiin kehittäjälle." : "✅ Thank you! Your report and comments were sent.", true);
+        } else {
+          showStatus(lang === "fi" ? "❌ Lähetys epäonnistui. Kopioi raportti leikepöydälle." : "❌ Submission failed. Please copy the report to clipboard.", false);
+        }
+      } catch {
+        showStatus(lang === "fi" ? "❌ Verkkovirhe. Kopioi raportti tai lataa .txt-tiedosto." : "❌ Network error. Please copy or download the report.", false);
+      } finally {
+        btn.disabled = false;
+      }
     }
     (function init() {
       const state = loadState();
-      document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+      document.querySelectorAll('ul.checklist input[type="checkbox"]').forEach(cb => {
         const id = cb.dataset.id;
         cb.checked = Boolean(state[id]);
         cb.addEventListener("change", () => {
@@ -359,6 +573,13 @@
           saveState(cur);
           updateProgress();
         });
+      });
+      const meta = loadMeta();
+      if (meta.testerName) document.getElementById("testerName").value = meta.testerName;
+      if (meta.deviceInfo) document.getElementById("deviceInfo").value = meta.deviceInfo;
+      if (meta.comments) document.getElementById("comments").value = meta.comments;
+      ["testerName", "deviceInfo", "comments"].forEach(id => {
+        document.getElementById(id).addEventListener("input", saveMeta);
       });
       const savedLang = localStorage.getItem(LANG_KEY) || ((navigator.language || "").startsWith("fi") ? "fi" : "en");
       setLang(savedLang);
