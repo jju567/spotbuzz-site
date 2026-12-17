@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpotBuzz / ReissuTutka – Testausopas / Tester Guide</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #0891b2;
+      --accent-soft: #cffafe;
+      --accent-fg: #164e63;
+      --success: #059669;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #162033;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --border: #263449;
+        --accent: #22d3ee;
+        --accent-soft: #164e63;
+        --accent-fg: #cffafe;
+        --success: #34d399;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 14px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 20px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .lang-switch button, .btn-reset {
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .lang-switch button.active {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .btn-reset {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--muted);
+    }
+    h1 { margin: 0 0 8px; font-size: 1.6rem; line-height: 1.25; }
+    .lead { color: var(--muted); margin: 0 0 16px; }
+    .progress-wrap {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 20px;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .progress-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--success);
+      transition: width 0.2s ease;
+    }
+    h2 {
+      margin-top: 24px;
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    ul.checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    ul.checklist li {
+      margin: 8px 0;
+    }
+    label.item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    label.item:hover {
+      background: var(--bg);
+    }
+    label.item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+    label.item.done span.txt {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .note {
+      background: var(--accent-soft);
+      color: var(--accent-fg);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 20px;
+      font-size: 0.95rem;
+    }
+    [data-lang="en"] { display: none; }
+    body.en [data-lang="fi"] { display: none; }
+    body.en [data-lang="en"] { display: block; }
+    body.en span[data-lang="en"] { display: inline; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="topbar">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" id="btnFi" class="active" onclick="setLang('fi')">Suomi</button>
+        <button type="button" id="btnEn" onclick="setLang('en')">English</button>
+      </div>
+      <button type="button" class="btn-reset" onclick="resetChecks()">
+        <span data-lang="fi">Tyhjennä valinnat</span>
+        <span data-lang="en">Reset checks</span>
+      </button>
+    </div>
+
+    <div data-lang="fi">
+      <h1>📍 SpotBuzz / ReissuTutka – Testikäyttäjän opas</h1>
+      <p class="lead">Tarkistuslista testikäyttäjälle: käy läpi keskeiset ominaisuudet kotona, kävellen ja autossa. Valinnat tallentuvat automaattisesti selaimeesi.</p>
+    </div>
+    <div data-lang="en">
+      <h1>📍 SpotBuzz / ReissuTutka – Tester Guide</h1>
+      <p class="lead">Interactive checklist for testers: verify core features at home, walking, and driving. Your progress is saved automatically in your browser.</p>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>
+          <span data-lang="fi">Testauksen edistyminen</span>
+          <span data-lang="en">Testing progress</span>
+        </span>
+        <span id="progressText">0 / 0</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <div data-lang="fi">
+      <h2>1. Valmistelut ennen testausta (Luvat &amp; laiteasetukset)</h2>
+      <ul class="checklist">
+        <li><label class="item"><input type="checkbox" data-id="fi-1-1"><span class="txt"><strong>Ensikäynnistys:</strong> Käy läpi 1–2–3-pikaopas ja hyväksy käyttöehdot.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="fi-1-2"><span class="txt"><strong>Sijaintilupa = "Salli aina" + "Tarkka sijainti":</strong> APK-asennuksessa salli tarvittaessa ensin <em>Asetukset → Sovellukset → ⋮ → Salli rajoitetut asetukset</em>.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="fi-1-3"><span class="txt"><strong>Ilmoitukset &amp; akkuoptimointi:</strong> Salli ilmoitukset ja aseta akunkäytöksi <em>Rajoittamaton</em>.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="fi-1-4"><span class="txt"><strong>Valinnaiset luvat:</strong> Salli <em>Tarkat herätykset</em>, <em>Liikunnantunnistus</em> (autoilusuodatus) ja <em>Mikrofoni</em> (puhesanelu).</span></label></li>
+      </ul>
+
+      <h2>2. Etusivu (Tutka), Välilehdet &amp; Käyttötilat</h2>
+      <ul class="checklist">
+        <li><label class="item"><input type="checkbox" data-id="fi-2-1"><span class="txt"><strong>Välilehdet (Muistutukset | Matkat):</strong> Vaihda välilehtiä ja varmista sujuva toiminta.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="fi-2-2"><span class="txt"><strong>Mykistä kaikki hälytykset:</strong> Testaa pikakytkintä yläreunassa.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="fi-2-3"><span class="txt"><strong>Laaja tila &amp; teema:</strong> Ota Asetuksista käyttöön <em>Laaja tila</em> (Tuo tiedosto, Koordinaatit, 1–100 km liukusäädin) ja kokeile Vaalea/Tumma-teemaa.</span></label></li>
+      </ul>
+
+      <h2>3. Paikkamuistutukset &amp; Kotinäytön widget</h2>
+      <ul class="checklist">
+        <li><label class="item"><input type="checkbox" data-id="fi-3-1"><span class="txt"><strong>Ketjuhaku tekstillä:</strong> Luo muistutus (esim. <em>"Prisma – Osta maitoa"</em>) ja tarkista osumat omista paikoista ja OpenStreetMapista.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="fi-3-2"><span class="txt"><strong>Puhesanelu (🎤 Sanele):</strong> Sanele esim. <em>"S-Market hae kahvia"</em> ja varmista oikea pilkkominen.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="fi-3-3"><span class="txt"><strong>Kertaluonteinen vs. Pysyvä &amp; Torkku:</strong> Varmista kertaluonteisen automaattinen kuittaus sekä ilmoituksen <em>Torkku</em>-uudelleenaktivointi.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="fi-3-4"><span class="txt"><strong>Kotinäytön mukautuva widget:</strong> Lisää widget kotinäytölle, testaa 🎤-sanelu sekä koon venytys (2×1 → 3×1 → 4×1+: karttanappi 🗺️, pikamykistys 🔔/🔕 ja laskurit).</span></label></li>
+      </ul>
+
+      <h2>4. Matkakohteet, Tuonti, Kansiot &amp; Jakaminen</h2>
+      <ul class="checklist">
+        <li><label class="item"><input type="checkbox" data-id="fi-4-1"><span class="txt"><strong>Oma sijainti:</strong> Lisää lähitestipiste suoraan <em>Oma sijainti</em> -napilla.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="fi-4-2"><span class="txt"><strong>Google Maps -suoratuonti &amp; linkit:</strong> Jaa paikka tai jaettu lista suoraan Google Mapsista tai liitä linkki <em>Maps-linkki</em>-napista (myös My Maps <code>mid=...</code>).</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="fi-4-3"><span class="txt"><strong>SpotPack &amp; AI-prompti &amp; jako:</strong> Luo lista AI-promptilla, tuo se ja kokeile listan jakoa <em>Jaa</em>-napista.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="fi-4-4"><span class="txt"><strong>Kansiot, Lempparit &amp; korttitoiminnot:</strong> Lyhyt napautus avaa Tutkakartalla; pitkä painallus avaa muokkausdialogin. Testaa myös <em>Lempparit</em>.</span></label></li>
+      </ul>
+
+      <h2>5. Hälytysten kenttätestaus (Kävely, Auto &amp; Lukitusnäyttö)</h2>
+      <ul class="checklist">
+        <li><label class="item"><input type="checkbox" data-id="fi-5-1"><span class="txt"><strong>Taskutesti näyttö lukittuna:</strong> Kävele ~100 m kohteeseen näyttö kiinni — kuuluuko lasichime, tuntuuko tuplavärinä ja näkyykö <em>Avaa Google Mapsissa</em>?</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="fi-5-2"><span class="txt"><strong>Etualan dialogi &amp; 15 m "Kohdalla"-säde:</strong> Testaa saapuminen sovelluksen ollessa auki sekä tarkka 15 m säde.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="fi-5-3"><span class="txt"><strong>Perilläoloviive (0–180 s):</strong> Ohikävely ei hälytä, mutta kehän sisään pysähtyminen viiveen ajaksi laukaisee hälytyksen.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="fi-5-4"><span class="txt"><strong>Ääneen luku (TTS) &amp; hälytystavat:</strong> Testaa TTS-puhe ja hälytystapavaihtoehdot Asetuksista.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="fi-5-5"><span class="txt"><strong>Autoilusuodatus vs. Autoretki (≥ 800 m):</strong> Ohiajo autolla vaimentaa matkakohteet Kävely-tilassa, mutta Autoretki-tilassa myös ne hälyttävät.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="fi-5-6"><span class="txt"><strong>Hiljaiset tunnit &amp; jäähdytysaika:</strong> Varmista ettei hälytys soi hiljaisten tuntien aikana eikä toistu heti samassa paikassa.</span></label></li>
+      </ul>
+
+      <h2>6. Tutkakartta &amp; Kompassi</h2>
+      <ul class="checklist">
+        <li><label class="item"><input type="checkbox" data-id="fi-6-1"><span class="txt"><strong>Karttapinnit &amp; seuranta:</strong> Turkoosit matkapinnit vs. meripihkaiset muistutuspinnit, automaattiseuranta ja <em>Keskitä</em>-nappi.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="fi-6-2"><span class="txt"><strong>FOV-keila &amp; kalibrointi (⊕):</strong> Tarkista kompassikeilan väri (vihreä/keltainen/punainen) ja kokeile tähtäyskalibrointia rakennukseen.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="fi-6-3"><span class="txt"><strong>Kävelyreititys (🚶) &amp; &gt; 20 m poikkeamavärinä:</strong> Testaa reittiviiva, ETA, poikkeamavärinä ja säteen säätö kartalta (◎).</span></label></li>
+      </ul>
+
+      <h2>7. Kävelytutka lukitusnäytöllä &amp; Diagnostiikka</h2>
+      <ul class="checklist">
+        <li><label class="item"><input type="checkbox" data-id="fi-7-1"><span class="txt"><strong>Kävelytutka lukitusnäytöllä:</strong> Kytke päälle, lukitse näyttö ja tarkista suuntanuoli + etäisyys. Sammuta <em>Lopeta</em>-napista.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="fi-7-2"><span class="txt"><strong>Taustaloki &amp; akkutilastot:</strong> Tarkista <em>Asetukset → Lisää → Taustaloki</em> ja anonymisoidun tukilokin vienti.</span></label></li>
+      </ul>
+
+      <div class="note">
+        <strong>Bugitilanteessa kirjaa ylös:</strong> 1) Puhelimen malli ja Android-versio, 2) mitä teit ja missä tilassa sovellus oli, 3) mitä odotit vs. mitä tapahtui, sekä 4) anonymisoitu tukiloki Taustalokista.
+      </div>
+    </div>
+
+    <div data-lang="en">
+      <h2>1. Before You Start (Permissions &amp; Device Setup)</h2>
+      <ul class="checklist">
+        <li><label class="item"><input type="checkbox" data-id="en-1-1"><span class="txt"><strong>First Launch:</strong> Complete the 1–2–3 quick-start guide and accept Terms of Use.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="en-1-2"><span class="txt"><strong>Location = "Allow all the time" + "Precise":</strong> For APK installs on Android 13+, first enable <em>Settings → Apps → ⋮ → Allow restricted settings</em>.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="en-1-3"><span class="txt"><strong>Notifications &amp; Battery:</strong> Allow notifications and set battery usage to <em>Unrestricted</em>.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="en-1-4"><span class="txt"><strong>Optional Permissions:</strong> Enable <em>Exact alarms</em>, <em>Physical activity</em> (vehicle filter), and <em>Microphone</em> (voice dictation).</span></label></li>
+      </ul>
+
+      <h2>2. Home Screen (Radar), Tabs &amp; Modes</h2>
+      <ul class="checklist">
+        <li><label class="item"><input type="checkbox" data-id="en-2-1"><span class="txt"><strong>Tabs (Reminders | Travel):</strong> Switch tabs and verify smooth updates.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="en-2-2"><span class="txt"><strong>Mute all alerts:</strong> Test the top mute toggle switch.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="en-2-3"><span class="txt"><strong>Advanced mode &amp; Theme:</strong> Enable <em>Advanced mode</em> in Settings (file import, coordinates, 1–100 km slider) and test Light/Dark theme.</span></label></li>
+      </ul>
+
+      <h2>3. Place Reminders &amp; Adaptive Home Widget</h2>
+      <ul class="checklist">
+        <li><label class="item"><input type="checkbox" data-id="en-3-1"><span class="txt"><strong>Chain search:</strong> Create a reminder (e.g., <em>"Prisma – Buy milk"</em>) and verify matches from saved places and OpenStreetMap.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="en-3-2"><span class="txt"><strong>Voice dictation (🎤 Dictate):</strong> Dictate a reminder and verify place/text splitting.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="en-3-3"><span class="txt"><strong>One-time vs. Persistent &amp; Snooze:</strong> Verify one-time auto-disables after triggering and notification <em>Snooze</em> re-activates it.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="en-3-4"><span class="txt"><strong>Adaptive home screen widget:</strong> Add the widget, test 🎤 dictation, and resize it (2×1 → 3×1 → 4×1+: map button 🗺️, quick mute 🔔/🔕, and counts).</span></label></li>
+      </ul>
+
+      <h2>4. Travel Places, Import, Folders &amp; Sharing</h2>
+      <ul class="checklist">
+        <li><label class="item"><input type="checkbox" data-id="en-4-1"><span class="txt"><strong>Current location:</strong> Add a nearby test waypoint via <em>Current location</em>.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="en-4-2"><span class="txt"><strong>Google Maps import:</strong> Share a place or list directly from Google Maps or paste a link via <em>Maps link</em> (including My Maps <code>mid=...</code>).</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="en-4-3"><span class="txt"><strong>SpotPack &amp; AI prompt &amp; sharing:</strong> Generate a list with the AI prompt, import it, and test sharing via the <em>Share</em> button.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="en-4-4"><span class="txt"><strong>Folders, Favorites &amp; card actions:</strong> Short tap opens on Radar Map; long press opens edit dialog. Also test <em>Favorites</em>.</span></label></li>
+      </ul>
+
+      <h2>5. Field Testing Alerts (Walking, Driving &amp; Lock Screen)</h2>
+      <ul class="checklist">
+        <li><label class="item"><input type="checkbox" data-id="en-5-1"><span class="txt"><strong>Pocket test (locked screen):</strong> Walk into a ~100 m circle with screen locked — verify glass chime, double vibration, and <em>Open in Google Maps</em>.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="en-5-2"><span class="txt"><strong>In-app dialog &amp; 15 m "At location":</strong> Test arriving with app open and test the precision 15 m radius.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="en-5-3"><span class="txt"><strong>Arrival delay (0–180 s):</strong> Walking straight past does not alert, while staying inside for the delay triggers the alert.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="en-5-4"><span class="txt"><strong>TTS &amp; alert modes:</strong> Test spoken reminders (TTS) and sound/vibration modes in Settings.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="en-5-5"><span class="txt"><strong>Vehicle filter vs. Road trip (≥ 800 m):</strong> Driving suppresses travel waypoints in Walk mode, while Road trip mode alerts from a car.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="en-5-6"><span class="txt"><strong>Quiet hours &amp; Cooldown:</strong> Verify alerts are suppressed during quiet hours and don't repeat immediately.</span></label></li>
+      </ul>
+
+      <h2>6. Radar Map &amp; Compass</h2>
+      <ul class="checklist">
+        <li><label class="item"><input type="checkbox" data-id="en-6-1"><span class="txt"><strong>Pins &amp; auto-follow:</strong> Teal travel pins vs. amber reminder pins, auto-follow, and <em>Recenter</em> button.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="en-6-2"><span class="txt"><strong>FOV cone &amp; calibration (⊕):</strong> Check FOV color (green/yellow/red) and test sight calibration toward a known building.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="en-6-3"><span class="txt"><strong>Walking route (🚶) &amp; &gt; 20 m off-route vibration:</strong> Test route line, ETA, off-route vibration, and on-map radius control (◎).</span></label></li>
+      </ul>
+
+      <h2>7. Lock-Screen Walk Radar &amp; Diagnostics</h2>
+      <ul class="checklist">
+        <li><label class="item"><input type="checkbox" data-id="en-7-1"><span class="txt"><strong>Walk radar on lock screen:</strong> Enable, lock screen, verify live arrow + distance, and stop via notification <em>Stop</em>.</span></label></li>
+        <li><label class="item"><input type="checkbox" data-id="en-7-2"><span class="txt"><strong>Background log &amp; battery stats:</strong> Check <em>Settings → More → Background log</em> and anonymized log export.</span></label></li>
+      </ul>
+
+      <div class="note">
+        <strong>When reporting a bug, include:</strong> 1) Phone model &amp; Android version, 2) what you did &amp; app state, 3) expected vs. actual behavior, and 4) anonymized support log from Background log.
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "spotbuzz_testing_checks_v1";
+    const LANG_KEY = "spotbuzz_testing_lang_v1";
+
+    function loadState() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+      catch { return {}; }
+    }
+    function saveState(state) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+    function updateProgress() {
+      const lang = document.body.classList.contains("en") ? "en" : "fi";
+      const boxes = document.querySelectorAll(`[data-lang="${lang}"] input[type="checkbox"]`);
+      let done = 0;
+      boxes.forEach(cb => {
+        const label = cb.closest("label.item");
+        if (cb.checked) { done++; label.classList.add("done"); }
+        else { label.classList.remove("done"); }
+      });
+      const total = boxes.length;
+      document.getElementById("progressText").textContent = `${done} / ${total}`;
+      document.getElementById("progressFill").style.width = total ? `${Math.round((done / total) * 100)}%` : "0%";
+    }
+    function setLang(lang) {
+      document.body.classList.toggle("en", lang === "en");
+      document.getElementById("btnFi").classList.toggle("active", lang === "fi");
+      document.getElementById("btnEn").classList.toggle("active", lang === "en");
+      localStorage.setItem(LANG_KEY, lang);
+      updateProgress();
+    }
+    function resetChecks() {
+      localStorage.removeItem(STORAGE_KEY);
+      document.querySelectorAll('input[type="checkbox"]').forEach(cb => { cb.checked = false; });
+      updateProgress();
+    }
+    (function init() {
+      const state = loadState();
+      document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        const id = cb.dataset.id;
+        cb.checked = Boolean(state[id]);
+        cb.addEventListener("change", () => {
+          const cur = loadState();
+          cur[id] = cb.checked;
+          saveState(cur);
+          updateProgress();
+        });
+      });
+      const savedLang = localStorage.getItem(LANG_KEY) || ((navigator.language || "").startsWith("fi") ? "fi" : "en");
+      setLang(savedLang);
+    })();
+  </script>
+</body>
+</html>
