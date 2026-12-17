@@ -652,6 +652,11 @@
       document.body.classList.toggle("en", lang === "en");
       document.getElementById("btnFi").classList.toggle("active", lang === "fi");
       document.getElementById("btnEn").classList.toggle("active", lang === "en");
+      document.getElementById("testerName").placeholder = lang === "en" ? "e.g. Alex" : "esim. Matti";
+      document.getElementById("deviceInfo").placeholder = lang === "en" ? "e.g. Samsung S23 / Android 15" : "esim. Samsung S23 / Android 15";
+      document.getElementById("comments").placeholder = lang === "en"
+        ? "What worked well? Any bugs or anything unclear?"
+        : "Mikä toimi hyvin? Mikä tökki tai jäi epäselväksi?";
       localStorage.setItem(LANG_KEY, lang);
       updateProgress();
     }
