@@ -122,18 +122,18 @@
     }
     ul.checklist li {
       margin: 8px 0;
+      border-radius: 10px;
+      padding: 4px 6px;
+    }
+    ul.checklist li:hover {
+      background: var(--bg);
     }
     label.item {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      padding: 8px 10px;
-      border-radius: 10px;
+      padding: 4px;
       cursor: pointer;
-      transition: background 0.15s ease;
-    }
-    label.item:hover {
-      background: var(--bg);
     }
     label.item input[type="checkbox"] {
       margin-top: 3px;
@@ -145,6 +145,38 @@
     label.item.done span.txt {
       text-decoration: line-through;
       color: var(--muted);
+    }
+    details.hint-details {
+      margin: 2px 0 4px 32px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    details.hint-details summary {
+      cursor: pointer;
+      color: var(--accent);
+      font-weight: 600;
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      user-select: none;
+    }
+    details.hint-details summary::-webkit-details-marker { display: none; }
+    details.hint-details summary::before {
+      content: "▸";
+      font-size: 0.8rem;
+      transition: transform 0.15s ease;
+    }
+    details.hint-details[open] summary::before {
+      transform: rotate(90deg);
+    }
+    .hint-body {
+      margin-top: 6px;
+      padding: 8px 12px;
+      background: var(--card);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      color: var(--text);
     }
     .feedback-box {
       margin-top: 28px;
@@ -241,11 +273,11 @@
 
     <div data-lang="fi">
       <h1>📍 SpotBuzz – Testikäyttäjän opas</h1>
-      <p class="lead">Tarkistuslista testikäyttäjälle: käy läpi keskeiset ominaisuudet kotona, kävellen ja autossa. Valinnat ja kommentit tallentuvat automaattisesti selaimeesi, ja voit lähettää raportin lopussa suoraan kehittäjälle.</p>
+      <p class="lead">Tarkistuslista testikäyttäjälle: käy läpi keskeiset ominaisuudet kotona, kävellen ja autossa. Napauta kunkin rivin alta <strong>Tarkempi ohje</strong>, jos haluat nähdä vaiheittaisen testaustavan.</p>
     </div>
     <div data-lang="en">
       <h1>📍 SpotBuzz – Tester Guide</h1>
-      <p class="lead">Interactive checklist for testers: verify core features at home, walking, and driving. Your progress and comments are saved automatically in your browser, and you can submit the report directly to the developer at the bottom.</p>
+      <p class="lead">Interactive checklist for testers: verify core features at home, walking, and driving. Tap <strong>Detailed guide</strong> under any item for step-by-step instructions.</p>
     </div>
 
     <div class="progress-wrap">
@@ -262,112 +294,268 @@
     <div data-lang="fi">
       <h2>1. Valmistelut ennen testausta (Luvat &amp; laiteasetukset)</h2>
       <ul class="checklist">
-        <li><label class="item"><input type="checkbox" data-id="fi-1-1"><span class="txt"><strong>Ensikäynnistys:</strong> Käy läpi 1–2–3-pikaopas ja hyväksy käyttöehdot.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="fi-1-2"><span class="txt"><strong>Sijaintilupa = "Salli aina" + "Tarkka sijainti":</strong> APK-asennuksessa salli tarvittaessa ensin <em>Asetukset → Sovellukset → ⋮ → Salli rajoitetut asetukset</em>.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="fi-1-3"><span class="txt"><strong>Ilmoitukset &amp; akkuoptimointi:</strong> Salli ilmoitukset ja aseta akunkäytöksi <em>Rajoittamaton</em>.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="fi-1-4"><span class="txt"><strong>Valinnaiset luvat:</strong> Salli <em>Tarkat herätykset</em>, <em>Liikunnantunnistus</em> (autoilusuodatus) ja <em>Mikrofoni</em> (puhesanelu).</span></label></li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="fi-1-1"><span class="txt"><strong>Ensikäynnistys:</strong> Käy läpi 1–2–3-pikaopas ja hyväksy käyttöehdot.</span></label>
+          <details class="hint-details"><summary>Tarkempi ohje</summary><div class="hint-body">Avaa sovellus ensimmäistä kertaa, lue käyttöehdot ja käy 1–2–3-pikaopas läpi. Pikaoppaan saa myöhemmin uudelleen auki myös Asetuksista.</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="fi-1-2"><span class="txt"><strong>Sijaintilupa = "Salli aina" + "Tarkka sijainti":</strong> Vaaditaan taustahälytyksiin.</span></label>
+          <details class="hint-details"><summary>Tarkempi ohje</summary><div class="hint-body">Jos asensit APK:n suoraan selaimesta (Android 13+), avaa ensin puhelimen <em>Asetukset → Sovellukset → SpotBuzz → ⋮ → Salli rajoitetut asetukset</em>. Avaa sitten <em>Käyttöoikeudet → Sijainti → Salli aina</em> ja varmista että <em>Käytä tarkkaa sijaintia</em> on päällä.</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="fi-1-3"><span class="txt"><strong>Ilmoitukset &amp; akkuoptimointi:</strong> Salli ilmoitukset ja aseta akunkäytöksi <em>Rajoittamaton</em>.</span></label>
+          <details class="hint-details"><summary>Tarkempi ohje</summary><div class="hint-body">Käytä etusivun akkuopastusbannerin tai Asetukset-sivun pikapainikkeita. Samsung/Xiaomi/OnePlus-puhelimissa tarkista, ettei virransäästö sulje sovellusta taustalla.</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="fi-1-4"><span class="txt"><strong>Valinnaiset luvat:</strong> Salli <em>Tarkat herätykset</em>, <em>Liikunnantunnistus</em> ja <em>Mikrofoni</em>.</span></label>
+          <details class="hint-details"><summary>Tarkempi ohje</summary><div class="hint-body"><em>Tarkat herätykset</em> varmistaa perilläoloviiveen (dwell) ajastuksen Doze-tilassa, <em>Liikunnantunnistus</em> mahdollistaa autoilusuodatuksen ja <em>Mikrofoni</em> tarvitaan puhesaneluun.</div></details>
+        </li>
       </ul>
 
       <h2>2. Etusivu (Tutka), Välilehdet &amp; Käyttötilat</h2>
       <ul class="checklist">
-        <li><label class="item"><input type="checkbox" data-id="fi-2-1"><span class="txt"><strong>Välilehdet (Muistutukset | Matkat):</strong> Vaihda välilehtiä ja varmista sujuva toiminta.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="fi-2-2"><span class="txt"><strong>Mykistä kaikki hälytykset:</strong> Testaa pikakytkintä yläreunassa.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="fi-2-3"><span class="txt"><strong>Laaja tila &amp; teema:</strong> Ota Asetuksista käyttöön <em>Laaja tila</em> (Tuo tiedosto, Koordinaatit, 1–100 km liukusäädin) ja kokeile Vaalea/Tumma-teemaa.</span></label></li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="fi-2-1"><span class="txt"><strong>Välilehdet (Muistutukset | Matkat):</strong> Vaihda välilehtiä ja varmista sujuva toiminta.</span></label>
+          <details class="hint-details"><summary>Tarkempi ohje</summary><div class="hint-body"><em>Muistutukset</em> on tarkoitettu kauppa-/ketjumuistutuksille ja sanelulle; <em>Matkat</em> matkakohteille, kansioille, linkkituonnille ja Kävelytutkalle.</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="fi-2-2"><span class="txt"><strong>Mykistä kaikki hälytykset:</strong> Testaa pikakytkintä yläreunassa.</span></label>
+          <details class="hint-details"><summary>Tarkempi ohje</summary><div class="hint-body">Kytke mykistys päälle ja pois etusivulta. Tarkista, että mykistetty tila näkyy selkeästi myös kotinäytön widgetissä (jos leveä koko).</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="fi-2-3"><span class="txt"><strong>Laaja tila &amp; teema:</strong> Kokeile <em>Laaja tila</em> -asetusta ja Vaalea/Tumma-teemaa.</span></label>
+          <details class="hint-details"><summary>Tarkempi ohje</summary><div class="hint-body">Avaa <em>Hampurilaisvalikko → Asetukset → Lisää → Laaja tila</em>. Tarkista, että <em>Matkat</em>-välilehdelle ilmestyvät <em>Tuo tiedosto</em> ja <em>Koordinaatit</em> -napit sekä muistutushakuun 1–100 km liukusäädin.</div></details>
+        </li>
       </ul>
 
       <h2>3. Paikkamuistutukset &amp; Kotinäytön widget</h2>
       <ul class="checklist">
-        <li><label class="item"><input type="checkbox" data-id="fi-3-1"><span class="txt"><strong>Ketjuhaku tekstillä:</strong> Luo muistutus (esim. <em>"Prisma – Osta maitoa"</em>) ja tarkista osumat omista paikoista ja OpenStreetMapista.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="fi-3-2"><span class="txt"><strong>Puhesanelu (🎤 Sanele):</strong> Sanele esim. <em>"S-Market hae kahvia"</em> ja varmista oikea pilkkominen.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="fi-3-3"><span class="txt"><strong>Kertaluonteinen vs. Pysyvä &amp; Torkku:</strong> Varmista kertaluonteisen automaattinen kuittaus sekä ilmoituksen <em>Torkku</em>-uudelleenaktivointi.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="fi-3-4"><span class="txt"><strong>Kotinäytön mukautuva widget:</strong> Lisää widget kotinäytölle, testaa 🎤-sanelu sekä koon venytys (2×1 → 3×1 → 4×1+: karttanappi 🗺️, pikamykistys 🔔/🔕 ja laskurit).</span></label></li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="fi-3-1"><span class="txt"><strong>Ketjuhaku tekstillä:</strong> Luo muistutus ja tarkista osumat omista paikoista ja OpenStreetMapista.</span></label>
+          <details class="hint-details"><summary>Tarkempi ohje</summary><div class="hint-body">Kirjoita esim. <em>"Prisma – Osta maitoa"</em> tai <em>"S-Market – Hae kahvia"</em>. Sovellus hakee ketjun toimipisteet ~50 km säteellä ja kytkee ne geofence-valvontaan.</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="fi-3-2"><span class="txt"><strong>Puhesanelu (🎤 Sanele):</strong> Sanele muistutus ja varmista oikea pilkkominen.</span></label>
+          <details class="hint-details"><summary>Tarkempi ohje</summary><div class="hint-body">Paina <em>🎤 Sanele</em> ja sano selkeästi esim. <em>"Prisma osta linnunruokaa"</em>. Tarkista, että paikka (Prisma) ja muistutusteksti (osta linnunruokaa) täyttyvät oikeisiin kenttiin.</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="fi-3-3"><span class="txt"><strong>Kertaluonteinen vs. Pysyvä &amp; Torkku:</strong> Testaa kuittaus ja uudelleenaktivointi.</span></label>
+          <details class="hint-details"><summary>Tarkempi ohje</summary><div class="hint-body">Kertaluonteinen muistutus sammuu automaattisesti ekan hälytyksen jälkeen (jää listaan harmaana). Paina ilmoituksesta <em>Torkku</em> varmistaaksesi, että se aktivoituu uudelleen.</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="fi-3-4"><span class="txt"><strong>Kotinäytön mukautuva widget:</strong> Lisää widget ja testaa koon muuttamista (2×1 → 4×1+).</span></label>
+          <details class="hint-details"><summary>Tarkempi ohje</summary><div class="hint-body">Paina tyhjää kotinäyttöä pitkään → <em>Widgetit → SpotBuzz</em>. Kokeile 🎤-sanelua ja venytä widgetiä: <strong>2×1</strong> näyttää vain 🎤, <strong>3×1</strong> lisää 🗺️-kartan ja <strong>4×1+</strong> lisää pikamykistyksen (🔔/🔕) sekä aktiivisten määrät.</div></details>
+        </li>
       </ul>
 
       <h2>4. Matkakohteet, Tuonti, Kansiot &amp; Jakaminen</h2>
       <ul class="checklist">
-        <li><label class="item"><input type="checkbox" data-id="fi-4-1"><span class="txt"><strong>Oma sijainti:</strong> Lisää lähitestipiste suoraan <em>Oma sijainti</em> -napilla.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="fi-4-2"><span class="txt"><strong>Google Maps -suoratuonti &amp; linkit:</strong> Jaa paikka tai jaettu lista suoraan Google Mapsista tai liitä linkki <em>Maps-linkki</em>-napista (myös My Maps <code>mid=...</code>).</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="fi-4-3"><span class="txt"><strong>SpotPack &amp; AI-prompti &amp; jako:</strong> Luo lista AI-promptilla, tuo se ja kokeile listan jakoa <em>Jaa</em>-napista.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="fi-4-4"><span class="txt"><strong>Kansiot, Lempparit &amp; korttitoiminnot:</strong> Lyhyt napautus avaa Tutkakartalla; pitkä painallus avaa muokkausdialogin. Testaa myös <em>Lempparit</em>.</span></label></li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="fi-4-1"><span class="txt"><strong>Oma sijainti:</strong> Lisää lähitestipiste suoraan <em>Oma sijainti</em> -napilla.</span></label>
+          <details class="hint-details"><summary>Tarkempi ohje</summary><div class="hint-body">Nopein tapa luoda testikohde: paina <em>Matkat</em>-välilehdellä <em>Oma sijainti</em>, anna nimi ja siirry ~150 m päähän testaamaan paluuhälytystä.</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="fi-4-2"><span class="txt"><strong>Google Maps -suoratuonti &amp; linkit:</strong> Jaa paikka/lista Google Mapsista tai liitä linkki.</span></label>
+          <details class="hint-details"><summary>Tarkempi ohje</summary><div class="hint-body">Avaa Google Mapsissa paikka tai jaettu lista (<em>Tallennetut → Jaa lista</em>) ja valitse jakovalikosta <em>SpotBuzz</em>, tai kopioi linkki (myös Google My Maps <code>mid=...</code>) ja liitä se <em>Maps-linkki</em>-napista.</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="fi-4-3"><span class="txt"><strong>SpotPack &amp; AI-prompti &amp; jako:</strong> Luo lista tekoälyllä, tuo se ja jaa eteenpäin.</span></label>
+          <details class="hint-details"><summary>Tarkempi ohje</summary><div class="hint-body">Paina <em>Maps-linkki → Kopioi AI-prompti</em>, syötä esim. kaupungin nimi ChatGPT/Geminiin, liitä JSON takaisin ja tuo lista. Kokeile sitten listan jakamista <em>Jaa</em>-napista.</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="fi-4-4"><span class="txt"><strong>Kansiot, Lempparit &amp; korttitoiminnot:</strong> Testaa lyhyt napautus, pitkä painallus ja Lempparit.</span></label>
+          <details class="hint-details"><summary>Tarkempi ohje</summary><div class="hint-body">Lyhyt napautus kohdekorttiin avaa pisteen sisäisellä Tutkakartalla; pitkä painallus avaa muokkausdialogin (säde, viive, Google Maps). Ei-aktiiviset kohteet näkyvät harmaana.</div></details>
+        </li>
       </ul>
 
       <h2>5. Hälytysten kenttätestaus (Kävely, Auto &amp; Lukitusnäyttö)</h2>
       <ul class="checklist">
-        <li><label class="item"><input type="checkbox" data-id="fi-5-1"><span class="txt"><strong>Taskutesti näyttö lukittuna:</strong> Kävele ~100 m kohteeseen näyttö kiinni — kuuluuko lasichime, tuntuuko tuplavärinä ja näkyykö <em>Avaa Google Mapsissa</em>?</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="fi-5-2"><span class="txt"><strong>Etualan dialogi &amp; 15 m "Kohdalla"-säde:</strong> Testaa saapuminen sovelluksen ollessa auki sekä tarkka 15 m säde.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="fi-5-3"><span class="txt"><strong>Perilläoloviive (0–180 s):</strong> Ohikävely ei hälytä, mutta kehän sisään pysähtyminen viiveen ajaksi laukaisee hälytyksen.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="fi-5-4"><span class="txt"><strong>Ääneen luku (TTS) &amp; hälytystavat:</strong> Testaa TTS-puhe ja hälytystapavaihtoehdot Asetuksista.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="fi-5-5"><span class="txt"><strong>Autoilusuodatus vs. Autoretki (≥ 800 m):</strong> Ohiajo autolla vaimentaa matkakohteet Kävely-tilassa, mutta Autoretki-tilassa myös ne hälyttävät.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="fi-5-6"><span class="txt"><strong>Hiljaiset tunnit &amp; jäähdytysaika:</strong> Varmista ettei hälytys soi hiljaisten tuntien aikana eikä toistu heti samassa paikassa.</span></label></li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="fi-5-1"><span class="txt"><strong>Taskutesti näyttö lukittuna:</strong> Kävele ~100 m kohteeseen näyttö kiinni.</span></label>
+          <details class="hint-details"><summary>Tarkempi ohje</summary><div class="hint-body">Lukitse näyttö ja laita puhelin taskuun ennen kehälle tuloa. Varmista että kuuluu lasichime (Taso 2), tuntuu tuplavärinä ja ilmoituksessa on <em>Avaa Google Mapsissa</em>.</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="fi-5-2"><span class="txt"><strong>Etualan dialogi &amp; 15 m "Kohdalla"-säde:</strong> Testaa saapuminen appi auki sekä 15 m säde.</span></label>
+          <details class="hint-details"><summary>Tarkempi ohje</summary><div class="hint-body">Pidä sovellus auki ruudulla saapuessasi kehän sisään -> saapumisdialogin pitäisi ponkaista esiin. Kokeile myös asettaa yhdelle pisteelle pienin 15 m ("Kohdalla") säde.</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="fi-5-3"><span class="txt"><strong>Perilläoloviive (0–180 s):</strong> Testaa nopea ohikävely vs. pysähtyminen kehän sisään.</span></label>
+          <details class="hint-details"><summary>Tarkempi ohje</summary><div class="hint-body">Aseta kohteelle esim. <em>15 s</em> tai <em>30 s</em> viive. Kävele reunan poikki pysähtymättä (ei hälytystä) ja jää sitten kehän sisään viiveen ajaksi näyttö lukittuna (hälytys laukeaa).</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="fi-5-4"><span class="txt"><strong>Ääneen luku (TTS) &amp; hälytystavat:</strong> Kokeile TTS-puhetta ja ääni/värinä-tiloja.</span></label>
+          <details class="hint-details"><summary>Tarkempi ohje</summary><div class="hint-body">Asetuksista voit kytkeä <em>Lue muistutukset ääneen</em> päälle ja testata myös kuulokkeiden kanssa sekä eri hälytystapoja (Ääni + värinä / Vain piippaus / Vain värinä).</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="fi-5-5"><span class="txt"><strong>Autoilusuodatus vs. Autoretki (≥ 800 m):</strong> Testaa ohiajo autolla molemmissa tiloissa.</span></label>
+          <details class="hint-details"><summary>Tarkempi ohje</summary><div class="hint-body"><em>Kävely</em>-tilassa autoilusuodatus vaimentaa matkakohteiden turhat ohiajohälytykset (muistutukset pysyvät aktiivisina). Vaihda <em>Matkat</em>-välilehdeltä <em>Autoretki</em>-tilaan, jolloin myös matkakohteet hälyttävät autosta.</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="fi-5-6"><span class="txt"><strong>Hiljaiset tunnit &amp; jäähdytysaika:</strong> Varmista vaimennus yöaikaan ja 6 h cooldown.</span></label>
+          <details class="hint-details"><summary>Tarkempi ohje</summary><div class="hint-body">Aseta Asetuksista hiljaiset tunnit alkamaan parin minuutin päähän ja testaa, ettei hälytys soi. Varmista myös ettei sama kohde hälytä heti uudelleen.</div></details>
+        </li>
       </ul>
 
       <h2>6. Tutkakartta &amp; Kompassi</h2>
       <ul class="checklist">
-        <li><label class="item"><input type="checkbox" data-id="fi-6-1"><span class="txt"><strong>Karttapinnit &amp; seuranta:</strong> Turkoosit matkapinnit vs. meripihkaiset muistutuspinnit, automaattiseuranta ja <em>Keskitä</em>-nappi.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="fi-6-2"><span class="txt"><strong>FOV-keila &amp; kalibrointi (⊕):</strong> Tarkista kompassikeilan väri (vihreä/keltainen/punainen) ja kokeile tähtäyskalibrointia rakennukseen.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="fi-6-3"><span class="txt"><strong>Kävelyreititys (🚶) &amp; &gt; 20 m poikkeamavärinä:</strong> Testaa reittiviiva, ETA, poikkeamavärinä ja säteen säätö kartalta (◎).</span></label></li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="fi-6-1"><span class="txt"><strong>Karttapinnit &amp; seuranta:</strong> Tarkista pinnien erottuvuus, seuranta ja <em>Keskitä</em>-nappi.</span></label>
+          <details class="hint-details"><summary>Tarkempi ohje</summary><div class="hint-body">Turkoosi matkalaukku = matkakohde, meripihka kello = muistutus. Vedä karttaa sormella (seuranta vapautuu) ja paina <em>Keskitä</em> palataksesi kävelyseurantaan.</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="fi-6-2"><span class="txt"><strong>FOV-keila &amp; kalibrointi (⊕):</strong> Tarkista keilan väri ja testaa tähtäyskalibrointi.</span></label>
+          <details class="hint-details"><summary>Tarkempi ohje</summary><div class="hint-body">Vihreä = luotettava, keltainen = kohtalainen, punainen = kalibroi. Osoita puhelimella kartalla näkyvään rakennukseen tai risteykseen ja paina ⊕-tähtäintä.</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="fi-6-3"><span class="txt"><strong>Kävelyreititys (🚶) &amp; &gt; 20 m poikkeamavärinä:</strong> Testaa reitti, poikkeama ja säteen säätö (◎).</span></label>
+          <details class="hint-details"><summary>Tarkempi ohje</summary><div class="hint-body">Valitse kohde ja paina 🚶. Kävele yli 20 m sivuun reitiltä (pitäisi tuntua värinävaroitus). Kokeile myös muuttaa kohteen sädettä suoraan kartalta (◎) ja lisätä piste pitkällä painalluksella.</div></details>
+        </li>
       </ul>
 
       <h2>7. Kävelytutka lukitusnäytöllä &amp; Diagnostiikka</h2>
       <ul class="checklist">
-        <li><label class="item"><input type="checkbox" data-id="fi-7-1"><span class="txt"><strong>Kävelytutka lukitusnäytöllä:</strong> Kytke päälle, lukitse näyttö ja tarkista suuntanuoli + etäisyys. Sammuta <em>Lopeta</em>-napista.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="fi-7-2"><span class="txt"><strong>Taustaloki &amp; akkutilastot:</strong> Tarkista <em>Asetukset → Lisää → Taustaloki</em> ja anonymisoidun tukilokin vienti.</span></label></li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="fi-7-1"><span class="txt"><strong>Kävelytutka lukitusnäytöllä:</strong> Kytke päälle, lukitse näyttö ja tarkista suuntanuoli + etäisyys.</span></label>
+          <details class="hint-details"><summary>Tarkempi ohje</summary><div class="hint-body">Kytke <em>Matkat</em>-välilehdeltä päälle ja kävele muutama kymmenen metriä näyttö lukittuna. Ilmoituksen pitäisi päivittyä reaaliajassa ja sammua heti <em>Lopeta</em>-napista.</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="fi-7-2"><span class="txt"><strong>Taustaloki &amp; akkutilastot:</strong> Tarkista <em>Asetukset → Lisää → Taustaloki</em> ja tukilokin vienti.</span></label>
+          <details class="hint-details"><summary>Tarkempi ohje</summary><div class="hint-body">Katso näkyvätkö geofence-herätteet ja päiväkohtaiset akkutilastot. Jos viet tukilokin, tarkista että paikkojen nimet ovat anonymisoituja.</div></details>
+        </li>
       </ul>
     </div>
 
     <div data-lang="en">
       <h2>1. Before You Start (Permissions &amp; Device Setup)</h2>
       <ul class="checklist">
-        <li><label class="item"><input type="checkbox" data-id="en-1-1"><span class="txt"><strong>First Launch:</strong> Complete the 1–2–3 quick-start guide and accept Terms of Use.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="en-1-2"><span class="txt"><strong>Location = "Allow all the time" + "Precise":</strong> For APK installs on Android 13+, first enable <em>Settings → Apps → ⋮ → Allow restricted settings</em>.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="en-1-3"><span class="txt"><strong>Notifications &amp; Battery:</strong> Allow notifications and set battery usage to <em>Unrestricted</em>.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="en-1-4"><span class="txt"><strong>Optional Permissions:</strong> Enable <em>Exact alarms</em>, <em>Physical activity</em> (vehicle filter), and <em>Microphone</em> (voice dictation).</span></label></li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="en-1-1"><span class="txt"><strong>First Launch:</strong> Complete the 1–2–3 quick-start guide and accept Terms of Use.</span></label>
+          <details class="hint-details"><summary>Detailed guide</summary><div class="hint-body">Open the app for the first time, accept Terms of Use, and step through the 1–2–3 quick-start guide (also re-openable later from Settings).</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="en-1-2"><span class="txt"><strong>Location = "Allow all the time" + "Precise":</strong> Required for background alerts.</span></label>
+          <details class="hint-details"><summary>Detailed guide</summary><div class="hint-body">For APK installs on Android 13+, first open phone <em>Settings → Apps → SpotBuzz → ⋮ → Allow restricted settings</em>. Then open <em>Permissions → Location → Allow all the time</em> and verify <em>Use precise location</em> is on.</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="en-1-3"><span class="txt"><strong>Notifications &amp; Battery:</strong> Allow notifications and set battery usage to <em>Unrestricted</em>.</span></label>
+          <details class="hint-details"><summary>Detailed guide</summary><div class="hint-body">Use the shortcuts in the home battery banner or Settings. On Samsung/Xiaomi/OnePlus devices, verify aggressive battery savers don't kill the app.</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="en-1-4"><span class="txt"><strong>Optional Permissions:</strong> Enable <em>Exact alarms</em>, <em>Physical activity</em>, and <em>Microphone</em>.</span></label>
+          <details class="hint-details"><summary>Detailed guide</summary><div class="hint-body"><em>Exact alarms</em> ensures accurate arrival-delay timers in Doze mode, <em>Physical activity</em> powers vehicle filtering, and <em>Microphone</em> is used for voice dictation.</div></details>
+        </li>
       </ul>
 
       <h2>2. Home Screen (Radar), Tabs &amp; Modes</h2>
       <ul class="checklist">
-        <li><label class="item"><input type="checkbox" data-id="en-2-1"><span class="txt"><strong>Tabs (Reminders | Travel):</strong> Switch tabs and verify smooth updates.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="en-2-2"><span class="txt"><strong>Mute all alerts:</strong> Test the top mute toggle switch.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="en-2-3"><span class="txt"><strong>Advanced mode &amp; Theme:</strong> Enable <em>Advanced mode</em> in Settings (file import, coordinates, 1–100 km slider) and test Light/Dark theme.</span></label></li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="en-2-1"><span class="txt"><strong>Tabs (Reminders | Travel):</strong> Switch tabs and verify smooth updates.</span></label>
+          <details class="hint-details"><summary>Detailed guide</summary><div class="hint-body"><em>Reminders</em> is for store/chain reminders and voice dictation; <em>Travel</em> is for waypoints, folders, link imports, and Walk Radar.</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="en-2-2"><span class="txt"><strong>Mute all alerts:</strong> Test the top mute toggle switch.</span></label>
+          <details class="hint-details"><summary>Detailed guide</summary><div class="hint-body">Toggle mute on and off on the home screen. Verify the muted state is clearly reflected on the home screen widget too (when wide).</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="en-2-3"><span class="txt"><strong>Advanced mode &amp; Theme:</strong> Enable <em>Advanced mode</em> and test Light/Dark theme.</span></label>
+          <details class="hint-details"><summary>Detailed guide</summary><div class="hint-body">Open <em>Hamburger Menu → Settings → More → Advanced mode</em>. Verify <em>Import file</em> and <em>Coordinates</em> appear on the <em>Travel</em> tab, and the 1–100 km slider appears in reminder search.</div></details>
+        </li>
       </ul>
 
       <h2>3. Place Reminders &amp; Adaptive Home Widget</h2>
       <ul class="checklist">
-        <li><label class="item"><input type="checkbox" data-id="en-3-1"><span class="txt"><strong>Chain search:</strong> Create a reminder (e.g., <em>"Prisma – Buy milk"</em>) and verify matches from saved places and OpenStreetMap.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="en-3-2"><span class="txt"><strong>Voice dictation (🎤 Dictate):</strong> Dictate a reminder and verify place/text splitting.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="en-3-3"><span class="txt"><strong>One-time vs. Persistent &amp; Snooze:</strong> Verify one-time auto-disables after triggering and notification <em>Snooze</em> re-activates it.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="en-3-4"><span class="txt"><strong>Adaptive home screen widget:</strong> Add the widget, test 🎤 dictation, and resize it (2×1 → 3×1 → 4×1+: map button 🗺️, quick mute 🔔/🔕, and counts).</span></label></li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="en-3-1"><span class="txt"><strong>Chain search:</strong> Create a reminder and verify matches from saved places and OpenStreetMap.</span></label>
+          <details class="hint-details"><summary>Detailed guide</summary><div class="hint-body">Enter e.g. <em>"Prisma – Buy milk"</em> or <em>"Lidl – Grab coffee"</em>. The app searches within ~50 km and registers geofences for matches.</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="en-3-2"><span class="txt"><strong>Voice dictation (🎤 Dictate):</strong> Dictate a reminder and verify place/text splitting.</span></label>
+          <details class="hint-details"><summary>Detailed guide</summary><div class="hint-body">Tap <em>🎤 Dictate</em> and speak clearly (e.g., <em>"Prisma buy birdseed"</em>). Verify the place name and reminder message split cleanly.</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="en-3-3"><span class="txt"><strong>One-time vs. Persistent &amp; Snooze:</strong> Verify auto-disable and notification Snooze.</span></label>
+          <details class="hint-details"><summary>Detailed guide</summary><div class="hint-body">A one-time reminder disables itself after the first alert (shown in gray). Tap <em>Snooze</em> on the notification to verify it re-activates.</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="en-3-4"><span class="txt"><strong>Adaptive home screen widget:</strong> Add the widget and resize it (2×1 → 4×1+).</span></label>
+          <details class="hint-details"><summary>Detailed guide</summary><div class="hint-body">Long-press your home screen → <em>Widgets → SpotBuzz</em>. Test 🎤 dictation and resize: <strong>2×1</strong> shows 🎤 only, <strong>3×1</strong> adds 🗺️ map, and <strong>4×1+</strong> adds quick mute (🔔/🔕) and active counts.</div></details>
+        </li>
       </ul>
 
       <h2>4. Travel Places, Import, Folders &amp; Sharing</h2>
       <ul class="checklist">
-        <li><label class="item"><input type="checkbox" data-id="en-4-1"><span class="txt"><strong>Current location:</strong> Add a nearby test waypoint via <em>Current location</em>.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="en-4-2"><span class="txt"><strong>Google Maps import:</strong> Share a place or list directly from Google Maps or paste a link via <em>Maps link</em> (including My Maps <code>mid=...</code>).</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="en-4-3"><span class="txt"><strong>SpotPack &amp; AI prompt &amp; sharing:</strong> Generate a list with the AI prompt, import it, and test sharing via the <em>Share</em> button.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="en-4-4"><span class="txt"><strong>Folders, Favorites &amp; card actions:</strong> Short tap opens on Radar Map; long press opens edit dialog. Also test <em>Favorites</em>.</span></label></li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="en-4-1"><span class="txt"><strong>Current location:</strong> Add a nearby test waypoint via <em>Current location</em>.</span></label>
+          <details class="hint-details"><summary>Detailed guide</summary><div class="hint-body">Fastest way to create a test waypoint: tap <em>Current location</em> on the <em>Travel</em> tab, name it, walk ~150 m away, and walk back.</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="en-4-2"><span class="txt"><strong>Google Maps import:</strong> Share a place or list from Google Maps or paste a link.</span></label>
+          <details class="hint-details"><summary>Detailed guide</summary><div class="hint-body">In Google Maps, share a place or saved list (<em>Saved → Share list</em>) directly to <em>SpotBuzz</em>, or paste a link (including My Maps <code>mid=...</code>) via <em>Maps link</em>.</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="en-4-3"><span class="txt"><strong>SpotPack &amp; AI prompt &amp; sharing:</strong> Generate a list with AI, import it, and share it.</span></label>
+          <details class="hint-details"><summary>Detailed guide</summary><div class="hint-body">Tap <em>Maps link → Copy AI prompt</em>, paste into ChatGPT/Gemini with a city name, import the JSON back, then test sharing via <em>Share</em>.</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="en-4-4"><span class="txt"><strong>Folders, Favorites &amp; card actions:</strong> Test short tap, long press, and Favorites.</span></label>
+          <details class="hint-details"><summary>Detailed guide</summary><div class="hint-body">Short tap opens the point on Radar Map; long press opens the edit dialog (radius, delay, Google Maps). Inactive items stay visible in gray.</div></details>
+        </li>
       </ul>
 
       <h2>5. Field Testing Alerts (Walking, Driving &amp; Lock Screen)</h2>
       <ul class="checklist">
-        <li><label class="item"><input type="checkbox" data-id="en-5-1"><span class="txt"><strong>Pocket test (locked screen):</strong> Walk into a ~100 m circle with screen locked — verify glass chime, double vibration, and <em>Open in Google Maps</em>.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="en-5-2"><span class="txt"><strong>In-app dialog &amp; 15 m "At location":</strong> Test arriving with app open and test the precision 15 m radius.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="en-5-3"><span class="txt"><strong>Arrival delay (0–180 s):</strong> Walking straight past does not alert, while staying inside for the delay triggers the alert.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="en-5-4"><span class="txt"><strong>TTS &amp; alert modes:</strong> Test spoken reminders (TTS) and sound/vibration modes in Settings.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="en-5-5"><span class="txt"><strong>Vehicle filter vs. Road trip (≥ 800 m):</strong> Driving suppresses travel waypoints in Walk mode, while Road trip mode alerts from a car.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="en-5-6"><span class="txt"><strong>Quiet hours &amp; Cooldown:</strong> Verify alerts are suppressed during quiet hours and don't repeat immediately.</span></label></li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="en-5-1"><span class="txt"><strong>Pocket test (locked screen):</strong> Walk into a ~100 m circle with screen locked.</span></label>
+          <details class="hint-details"><summary>Detailed guide</summary><div class="hint-body">Lock your screen and put the phone in your pocket before entering the circle. Verify the glass chime (Tier 2), double vibration, and <em>Open in Google Maps</em> button.</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="en-5-2"><span class="txt"><strong>In-app dialog &amp; 15 m "At location":</strong> Test arriving with app open and 15 m radius.</span></label>
+          <details class="hint-details"><summary>Detailed guide</summary><div class="hint-body">Keep the app open when entering a circle -> an arrival dialog should pop up directly. Also test setting one waypoint to the minimum 15 m radius.</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="en-5-3"><span class="txt"><strong>Arrival delay (0–180 s):</strong> Test walking past vs. staying inside the circle.</span></label>
+          <details class="hint-details"><summary>Detailed guide</summary><div class="hint-body">Set a <em>15 s</em> or <em>30 s</em> delay. Walk straight past without stopping (no alert), then stay inside for the full delay with screen locked (alert triggers).</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="en-5-4"><span class="txt"><strong>TTS &amp; alert modes:</strong> Test spoken reminders (TTS) and sound/vibration modes.</span></label>
+          <details class="hint-details"><summary>Detailed guide</summary><div class="hint-body">Enable <em>Read reminders aloud</em> in Settings and test with headphones as well as Sound+vibration / Beep only / Vibration only modes.</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="en-5-5"><span class="txt"><strong>Vehicle filter vs. Road trip (≥ 800 m):</strong> Test driving past in both modes.</span></label>
+          <details class="hint-details"><summary>Detailed guide</summary><div class="hint-body">In <em>Walk</em> mode, driving suppresses travel waypoints (while reminders stay active). Switch to <em>Road trip</em> on the <em>Travel</em> tab so travel waypoints also alert from a car.</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="en-5-6"><span class="txt"><strong>Quiet hours &amp; Cooldown:</strong> Verify night suppression and 6 h cooldown.</span></label>
+          <details class="hint-details"><summary>Detailed guide</summary><div class="hint-body">Set quiet hours to start in 2 minutes and verify alerts are suppressed. Also verify the same waypoint doesn't re-alert immediately.</div></details>
+        </li>
       </ul>
 
       <h2>6. Radar Map &amp; Compass</h2>
       <ul class="checklist">
-        <li><label class="item"><input type="checkbox" data-id="en-6-1"><span class="txt"><strong>Pins &amp; auto-follow:</strong> Teal travel pins vs. amber reminder pins, auto-follow, and <em>Recenter</em> button.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="en-6-2"><span class="txt"><strong>FOV cone &amp; calibration (⊕):</strong> Check FOV color (green/yellow/red) and test sight calibration toward a known building.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="en-6-3"><span class="txt"><strong>Walking route (🚶) &amp; &gt; 20 m off-route vibration:</strong> Test route line, ETA, off-route vibration, and on-map radius control (◎).</span></label></li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="en-6-1"><span class="txt"><strong>Pins &amp; auto-follow:</strong> Verify pin types, auto-follow, and <em>Recenter</em> button.</span></label>
+          <details class="hint-details"><summary>Detailed guide</summary><div class="hint-body">Teal suitcase = travel waypoint, amber bell = reminder. Pan with one finger to browse freely, then tap <em>Recenter</em> to resume following.</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="en-6-2"><span class="txt"><strong>FOV cone &amp; calibration (⊕):</strong> Check FOV color and test sight calibration.</span></label>
+          <details class="hint-details"><summary>Detailed guide</summary><div class="hint-body">Green = reliable, yellow = moderate, red = calibrate. Point your phone toward a known building or intersection on the map and tap ⊕.</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="en-6-3"><span class="txt"><strong>Walking route (🚶) &amp; &gt; 20 m off-route vibration:</strong> Test route, deviation, and radius (◎).</span></label>
+          <details class="hint-details"><summary>Detailed guide</summary><div class="hint-body">Select a target and tap 🚶. Walk &gt; 20 m off-route (vibration warning should trigger). Also test adjusting radius on-map (◎) and adding a point via long press.</div></details>
+        </li>
       </ul>
 
       <h2>7. Lock-Screen Walk Radar &amp; Diagnostics</h2>
       <ul class="checklist">
-        <li><label class="item"><input type="checkbox" data-id="en-7-1"><span class="txt"><strong>Walk radar on lock screen:</strong> Enable, lock screen, verify live arrow + distance, and stop via notification <em>Stop</em>.</span></label></li>
-        <li><label class="item"><input type="checkbox" data-id="en-7-2"><span class="txt"><strong>Background log &amp; battery stats:</strong> Check <em>Settings → More → Background log</em> and anonymized log export.</span></label></li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="en-7-1"><span class="txt"><strong>Walk radar on lock screen:</strong> Enable, lock screen, verify live arrow + distance.</span></label>
+          <details class="hint-details"><summary>Detailed guide</summary><div class="hint-body">Enable from the <em>Travel</em> tab and walk a few dozen meters with screen locked. Verify live updates and that <em>Stop</em> in the notification stops it immediately.</div></details>
+        </li>
+        <li>
+          <label class="item"><input type="checkbox" data-id="en-7-2"><span class="txt"><strong>Background log &amp; battery stats:</strong> Check <em>Settings → More → Background log</em>.</span></label>
+          <details class="hint-details"><summary>Detailed guide</summary><div class="hint-body">Verify geofence triggers and daily battery stats appear. Export the support log and confirm place names are anonymized.</div></details>
+        </li>
       </ul>
     </div>
 
