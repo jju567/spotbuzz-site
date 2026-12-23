@@ -309,6 +309,52 @@
       font-weight: 700;
       color: var(--accent);
     }
+    .ai-ideas-box {
+      background: rgba(34, 211, 238, 0.06);
+      border: 1px solid rgba(34, 211, 238, 0.24);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+    }
+    .ai-ideas-title {
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0 0 6px;
+      font-size: 0.93rem;
+    }
+    .ai-ideas-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+    .ai-ideas-list li {
+      margin-bottom: 4px;
+    }
+    .ai-ideas-list strong {
+      color: var(--text);
+    }
+    .idea-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .idea-chip {
+      background: rgba(15, 30, 54, 0.85);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .idea-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
   </style>
 </head>
 <body>
@@ -343,6 +389,7 @@
         <button id="btn-copy" class="btn btn-secondary" type="button" onclick="copyLink()">Copy SpotPack Link</button>
         <button id="btn-dl" class="btn btn-secondary" type="button" onclick="downloadJson()" style="display:none">Download .json</button>
         <button id="btn-demo" class="btn btn-primary" type="button" onclick="loadDemo()" style="display:none">Load Demo: Oulu Top 10</button>
+        <button id="btn-demo-ghost" class="btn btn-secondary" type="button" onclick="loadGhostDemo()" style="display:none">👻 Demo: Oulu Ghost Walk</button>
         <a id="btn-about" class="btn btn-secondary" href="../">About SpotBuzz</a>
       </div>
       <p id="pack-note" class="note"></p>
@@ -354,6 +401,11 @@
         <span id="packer-chevron" class="osm-link">▼</span>
       </div>
       <div id="packer-body" class="packer-body">
+        <div class="ai-ideas-box">
+          <div id="ai-ideas-title" class="ai-ideas-title">What can you create with the AI Prompt?</div>
+          <ul id="ai-ideas-list" class="ai-ideas-list"></ul>
+          <div id="packer-idea-chips" class="idea-chips"></div>
+        </div>
         <p id="packer-desc" class="note" style="margin-top:0; margin-bottom:10px;"></p>
         <textarea id="json-input" class="json-input" spellcheck="false" placeholder='{ "v": 1, "t": "My Trip", "p": [ { "n": "Spot", "la": 65.0121, "lo": 25.4651, "r": 100, "d": "Note" } ] }'></textarea>
         <div class="actions" style="margin-top:12px;">
@@ -387,9 +439,10 @@
 
   <dialog id="ai-prompt-dialog" class="prompt-dialog">
     <form method="dialog" onsubmit="submitAiPromptDialog(event)">
-      <h3 id="ai-dialog-title">AI Prompt – Place or Topic</h3>
-      <p id="ai-dialog-desc">Enter a city, area, or route (e.g. Lisbon cafés, Tokyo ramen). It will be inserted directly into the prompt.</p>
-      <input id="ai-dialog-topic" class="topic-input" type="text" autocomplete="off" placeholder="e.g. Edinburgh pubs &amp; viewpoints" />
+      <h3 id="ai-dialog-title">AI Prompt – City, Route, or Theme</h3>
+      <p id="ai-dialog-desc">Enter any city, route, or creative theme — travel &amp; food lists, spoken ghost &amp; history walks, road trips, or scavenger-hunt checkpoints.</p>
+      <input id="ai-dialog-topic" class="topic-input" type="text" autocomplete="off" placeholder="e.g. Edinburgh ghost walk, Tokyo ramen, Saimaa road trip" />
+      <div id="dialog-idea-chips" class="idea-chips" style="margin-top:2px; margin-bottom:6px;"></div>
       <div class="dialog-actions">
         <button id="ai-dialog-cancel" class="btn btn-secondary" type="button" onclick="closeAiPromptDialog()">Cancel</button>
         <button id="ai-dialog-copy" class="btn btn-primary" type="submit">Copy Prompt</button>
@@ -400,13 +453,15 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>
     var DEMO_HASH = '#v1=H4sIADILCWsC_23Su26DMBQG4FexPHRCEQYMLlubJZV6iZpsVQcLrHIKsakvkaoo714HIjBtR4P86fz_8QkfcUkibHGJX1zn0F71iMQ4wj0u305Y-u97paFXXQdgwP_oOC5zuopJSm79SeEyoassp4k_aVyyOMK1v_XEdSss2n05rgUyllsn8DkayWfuuZbr0EtjwmYvviX54BF6Be8Frxp0gzr4aGyjnJm5PQirDpyH07G0mDVGkxGLr9iuAiErgdZCWj1DdyBVx2XvwFi1yDpbBRup5EqtwX6j3qedlFdlHV-GI4QlATFEDefZiloYq4FLX5UWwk7YZSsSWacOoFrQbbuYKytClrJ0yQ4rXXPbiFrzbjK30IL5PSHLspmiGVm2v7k0oqFCXFt_VyIwvqh6IjeuH0g_-WIJYXEFXZoPA2GW5T2ClFz-ma5IgqD5cPonqLGdQNqBNPPbcKDDh5HkwURjyCRUPn3LSMNRaAO1fxnv5x93Xee8JAMAAA';
+    var GHOST_DEMO_HASH_FI = '#v1=H4sIAAAAAAAAA21VXY7bNhC-ykBPKeAYa6_Xa_sARVoEKNCgAYqiDwPsIBqRGgrkUIAb5Bo9gV56AV-AFyuG2mRl7z5ZFsnRfPP98GszNqfNqtHm1PyWfRZwue9Zc3JlGsmfoUNoOWmIjM2qGZrTX18b-bHbswjCu4_2Iwkx8k_NqvHYnPYP67vN_nC_anxoTtuH9W5_3N-vmticNnd3q-apOTWfc7Djm4fjHQwUc1JSzc9FY5m6MrXKkNBjj8LJ5aQIm8fj_cr6ijkrO_IeIwtEzMKBvUfwzM7lDJ6-kDyhQJ8dosC5LRN4GoNq6BmhJXFcpnXzbbUEpTn0HBxH58ISze5x-4Lm8eHwGs0TCWwO2y2knOOAPqSEoLkNWbMQCVjRIKDs0XsCCTmlrDBYZ86VCyTiFAKMKC0KtJgVc-qt-aFMZfK-TCvoal1MjrxaUYoxqO1xyC6PKFAunFhegP0cUf4p_wkLKPprVLvdAtX94VhRHW8oOmyPMKLvOWmWrED9wJGsFgSBeW7WNPcDIzge2dY6XMMnEmjL1JcpsrUP2Xt0M1EdgivTWcs0zmvhOxrN4HL2VjaRZ9VaQbVcei7TjJ1Y8ZY7h3nI8oXlFczN4wLm5rh7W4qHw_4FpzH2iXLENof6hzyDnN2ZE918SkylxMZLEOjKFDuqcj6DD-Yf55AVocutZzQK2cTSkwjVJ2QXOhIYmSLWNwllZrXKdmQezuxpLJPcgv54ThQEfHZ8jXn_sMT8sL2l9omqoQ73G9DAPRuzA0UWJXZlSuBC9tk4UkcEiZOJUJL1k0PihFqbDgMbIdyhmhdR1_AZpa1rhhgTerbnBd9ULduijex7woBm0ZzhbGIwzg0t-DK1xIm8Lr36R068YAfe_Y6i6FAz7K5C6H6_X4TQw-HVFJ6J30FEZ3yY-CKOLBo8vq8JGJS8Z8d1MknLBaRMjqGnSGJRyV25VNY6BKU44hDiiHHmNjK16Byigsle1_CnL1MVujMleVRl9CguV1u8YeiqgSqeZ-XMDiB9ywADtug9Xw3hbjmEaoY3hnC821y5fFHsZThsIRIi26K1SMlll8glXoF7jgFUGw33TMmFqGoWhog8Yj2_hvIvJ5pljzXovGe5CYMxMCAnZZx9Yts7NIt4lisbfMgD2-0zp2EqkxKqUrwawXFzWLhhv7tJgF-D45RNiGY9jJWJxB2yJq72ZMH56w4TDHUr-kzQ5pF9YGtwDR_mqNPzaD0Ce7Vz0AXLxBhtYKFlQcu1qn1DWaMO6-SqZ2pFfI8pW2wY3S5zcphd4leR93JJwLtfRLlcruS_W6Ces32zvaH98bCZR6_lUi4CYb6HF4V_ZPx3pwp4GoKNZ2F1g9gHyT2Jqhl8xNiFGoqe6v01lkmX_mBdVaE4HJRIWM0_WUL7RGr6C62Fq4n872__A30edlasCAAA';
+    var GHOST_DEMO_HASH_EN = '#v1=H4sIAAAAAAAC_2VVS47bRhC9SoGLeALIA1F_KrsYHk8ABwY8MbwIsmiRJbGhZjfTH00YwwfKBXIBXyyvmxyLVHZqktX1flX6kl2yfT7LfLbPPgQV6F1tnKfPQp3pB3qUzhvbZbOszfa_f8n0y1dvhPOK6e691FpoJ4SVP-IrJbL9Zn0_zze7JU4m2y_W96tNscHJos98Pssq3PFggq64IqkpXxfzGfmaqezv5L9aZeLLozUNCVLyVHst9Ymct_LMqWhbLGckdEWWY5Fz5FpppXckLJMTsiJvUKpPbPEotks9TkG35rnCw5KVEpZskNrdZ19nE3L4tLJCjRmttosro-16d8PoIx-CVJ7E0ePy2OqdZeHpQQKPOVK-WyxeaA63gw8YALE3LbiQURWdrLhwJ2xFzzWj8miMd57bKS8ua4My0lGaK_gHK_Tf3_7R9GiC4wn41WoEfrkrEvhiwP7GNK1iP_ixWxQRqHT0toGm_Nr5DrZEelV0AS9EY_AjavXKRdjwAGSMZqpjZzejZ-lreNMaC0tAP-hoq5A6-vqdE9pFyyoJn72X5f-MkL6jR6GmRuTbEZe8WE2N-DnZkIjsNiRc0vyJgxV1iAidKSW0T0Bn1w4gAu2RkgMO1pimV9yGxlhOojsvVawD1z5XUYxTAHfXR5UturUI8Q2L951jQ5_aFsF44tLoSqSRujLarMeM1ouJOx9QJ3zKv9Qlg9cyHwyq03jKkhwCYSI4hTyVrH2wkpPwzocKZ1KgkVwZNP8zSPZUg6xLc1Qaa2Vl7MiCT8HJsXJ3H4X24ix8oNVk2JebzWjY17sp_rEhqxfgxrP6Pr8CLQAR6DQmGWpbjGjXp7snISTw90A9hrZhW9YoeQnaNVG9SZM5CS06SHubrV-FPUOB23Qt52MuKWtTL_QwJsU8J3OJi0SxiBEZQL6CtMJiCbh-3Ju-T91nrJc9MbtKPqDmi8F2izWHkDYhmB-6U5S-Et0I_2NoZVy5uOkpNBCDfquxa-xk5It8NwrVZnUzJqggKyP-ipUXmGqVlpGJEasZq0jhreoQaHvulb8ApHA_xcVTBXeG9rAS4UwWxdxHM2VM23RbHRSjOhkVydng6pjm1P124LnBHrId3f2ivfz27yRmqxGhfoHli4HNW1h8UNLVgznbHUakv-J6p-x3QUxc7I91VCaNhz0Wg3XAX4WGcY4F9nSL3MRTJH809mS8Z01p5DBcB0QBqzyt7X75YSuGJtIHqz--_gdPJdKSWgcAAA';
     var I18N = {
       en: {
         privacy: 'Privacy',
         privacyHref: '../privacy.html',
         loading: 'Loading SpotPack…',
         emptyTitle: 'SpotBuzz SpotPack',
-        emptyMeta: 'No SpotPack in URL yet — try the Oulu Top 10 demo pack below!',
+        emptyMeta: 'No SpotPack in URL yet — try the Oulu Top 10 or Oulu Ghost Walk demo below!',
         placesMeta: '{n} places • Decoded locally in browser',
         mapLink: 'Map ↗',
         invalidTitle: 'Invalid SpotPack link',
@@ -417,14 +472,29 @@
         playBtn: 'Get on Google Play',
         dlBtn: 'Download .json',
         demoBtn: 'Load Demo: Oulu Top 10',
+        demoGhostBtn: '👻 Demo: Oulu Ghost Walk',
         aboutBtn: 'About SpotBuzz',
-        explainerHtml: '<strong>What is a SpotPack?</strong> A portable collection of places &amp; reminders encoded directly in this link (no server or account needed). Open it in SpotBuzz to import all spots into their own folder at once.',
+        explainerHtml: '<strong>What is a SpotPack?</strong> A portable collection of places, travel spots, or audio-walk stories encoded directly in this link (no server or account needed). Open it in SpotBuzz to import all spots into their own folder at once.',
         note: 'Privacy-first: Decoded locally in your browser from the URL fragment. Tap "Open in SpotBuzz" (or "Download .json" -> Import File in SpotBuzz, or "Copy SpotPack Link" -> Maps Link in SpotBuzz).',
         packerTitle: 'Create SpotPack from JSON / AI',
-        packerDesc: 'Paste SpotPack JSON (generated by AI or exported from SpotBuzz) to pack it locally into a shareable SpotPack link — nothing is sent to any server.',
-        topicPlaceholder: 'e.g. Lisbon cafés, Edinburgh Old Town, Tokyo ramen',
-        aiDialogTitle: 'AI Prompt – Place or Topic',
-        aiDialogDesc: 'Enter a city, area, or route. It will be inserted directly into the prompt for ChatGPT, Gemini, or Claude.',
+        packerDesc: 'Tap "Copy AI Prompt" below to generate a pack with ChatGPT, Gemini, or Claude, then paste the JSON here to pack a shareable link — nothing is sent to any server.',
+        aiIdeasTitle: '✨ What can you create with the AI Prompt?',
+        aiIdeasItems: [
+          ['👻 Ghost & history audio walks:', 'Turn your phone into a hands-free pocket audio guide — enable Spoken Reminders (offline TTS) in SpotBuzz and stories are read aloud as you arrive!'],
+          ['☕ Travel, food & themed lists:', 'Best cafés, historic pubs, street art, architecture, or movie filming locations in any city.'],
+          ['🚗 Road trips & nature routes:', 'Scenic coastal stops, lighthouses, viewpoints, rest spots, and wilderness shelters.'],
+          ['🧭 Checkpoints, games & local tours:', 'Kids\' treasure hunts, bachelor/birthday party checkpoints, city orienteering, or QR outdoor walks for clubs & museums.']
+        ],
+        ideaChips: [
+          '👻 Edinburgh Old Town ghost & history walk',
+          '☕ Tokyo hidden ramen & cafés',
+          '🎬 Rome famous movie filming locations',
+          '🚗 Scottish Highlands scenic road trip',
+          '🧭 Kids treasure hunt in city parks'
+        ],
+        topicPlaceholder: 'e.g. Edinburgh ghost walk, Tokyo ramen, Highland road trip',
+        aiDialogTitle: 'AI Prompt – City, Route, or Theme',
+        aiDialogDesc: 'Type any city, route, or creative idea (travel & food spots, spoken ghost/history walk, filming locations, road trip, or treasure-hunt checkpoints) — or tap an example below:',
         aiDialogCancel: 'Cancel',
         aiDialogCopy: 'Copy Prompt',
         packBtn: 'Pack SpotPack Link',
@@ -447,13 +517,13 @@
         packOk: 'Packed {n} places • URL length: {len} / 3500 chars',
         packWarn: 'Packed {n} places • URL length: {len} chars (over 3500 chars — consider splitting into fewer places).',
         packErr: 'Invalid JSON: ',
-        guideTitle: 'How to Use SpotPack & AI Lists',
-        guideAiHeading: '1. Create a travel list with AI (30 seconds)',
+        guideTitle: 'How to Use SpotPack, AI Lists & Audio Walks',
+        guideAiHeading: '1. Create a travel list, audio walk, or game with AI (30 seconds)',
         guideAiSteps: [
-          ['Copy AI Prompt:', 'Tap "Copy AI Prompt" above, type your city, area, or route (e.g. Lisbon cafés or Tokyo ramen), and copy.'],
+          ['Copy AI Prompt:', 'Tap "Copy AI Prompt" above and enter any topic — e.g. Lisbon cafés, an Old Town ghost & history walk, a scenic road trip, or treasure-hunt checkpoints.'],
           ['Generate with AI:', 'Paste the prompt into ChatGPT, Gemini, or Claude and copy the JSON code block it returns.'],
           ['Pack & preview:', 'Paste the JSON into the box above and tap "Pack SpotPack Link" — all places and alert circles appear immediately on the map.'],
-          ['Open or share:', 'Tap "Open in SpotBuzz" to import directly into the app, or "Copy SpotPack Link" to send it via WhatsApp or Signal.']
+          ['Open, listen & share:', 'Tap "Open in SpotBuzz" (tip: turn on Spoken Reminders in Settings for hands-free voice stories on arrival!) or share the link via WhatsApp, Signal, or QR code.']
         ],
         guideOpenHeading: '2. Open a received SpotPack link',
         guideOpenSteps: [
@@ -462,14 +532,14 @@
           ['Alternative import:', 'You can also tap "Copy SpotPack Link" -> SpotBuzz -> Travel -> Maps Link -> Paste, or download .json and import it via Import File.']
         ],
         guidePrivacyTip: '100% private & zero-server: Your places are compressed directly inside the URL fragment (#v1=...) in your browser — nothing is uploaded to any server.',
-        aiPrompt: 'Create a ready-to-use SpotPack place list for the SpotBuzz app about:\n[TOPIC / CITY / ROUTE]\n\nReturn valid JSON using this exact SpotPack v1 schema:\n{\n  "v": 1,\n  "t": "Short pack title (max 50 chars)",\n  "p": [\n    {\n      "n": "Place name",\n      "la": 65.0121,\n      "lo": 25.4651,\n      "r": 100,\n      "d": "Short, engaging description & history for TTS voice alerts (1-2 sentences, plain text)."\n    }\n  ]\n}\n\nRules:\n- "p": 8-20 places with accurate WGS84 coordinates (never 0.0, 0.0).\n- IMPORTANT: Verify every place coordinate via web search / OpenStreetMap / Google Maps (5-6 decimals, exact building pin — never guess coordinates from memory).\n- "r": integer radius in meters (50-2000; 80-150 for walking, 500-1500 for driving).\n- "d": plain text only (no HTML/markdown, max 180 chars).\n- Output the JSON as one clean code block (no comments inside JSON).\n- Right after the JSON code block, tell the user how to use it:\n  1. Copy the JSON above.\n  2. Open SpotBuzz -> tap "Maps Link" (Import link or SpotPack) -> paste the JSON -> tap "Import".\n  3. Or paste it at https://jju567.github.io/spotbuzz-site/s/ to pack it into a shareable link.'
+        aiPrompt: 'Create a ready-to-use SpotPack place list for the SpotBuzz app about:\n[TOPIC / CITY / ROUTE / THEME WALK]\n\nReturn valid JSON using this exact SpotPack v1 schema:\n{\n  "v": 1,\n  "t": "Short pack title (max 50 chars)",\n  "p": [\n    {\n      "n": "Place name",\n      "la": 65.0121,\n      "lo": 25.4651,\n      "r": 100,\n      "d": "Short, engaging description, story, or clue for TTS voice alerts (1-2 sentences, plain text)."\n    }\n  ]\n}\n\nRules:\n- "p": 8-20 places with accurate WGS84 coordinates (never 0.0, 0.0).\n- IMPORTANT: Verify every place coordinate via web search / OpenStreetMap / Google Maps (5-6 decimals, exact building pin — never guess coordinates from memory).\n- "r": integer radius in meters (50-2000; 60-120 for dense city/walking tours, 500-1500 for road trips).\n- "d": plain text only (no HTML/markdown, max 180 chars), written as a standalone mini-story, tip, or clue suitable for reading aloud on arrival.\n- Output the JSON as one clean code block (no comments inside JSON).\n- Right after the JSON code block, tell the user how to use it:\n  1. Copy the JSON above.\n  2. Open SpotBuzz -> tap "Maps Link" (Import link or SpotPack) -> paste the JSON -> tap "Import" (enable Spoken Reminders in Settings to hear stories read aloud!).\n  3. Or paste it at https://jju567.github.io/spotbuzz-site/s/ to pack it into a shareable link.'
       },
       fi: {
         privacy: 'Tietosuoja',
         privacyHref: '../privacy.html#fi',
         loading: 'Puretaan SpotPack-listaa…',
         emptyTitle: 'SpotBuzz SpotPack',
-        emptyMeta: 'Linkissä ei ole vielä pakettia — kokeile alla olevaa Oulu Top 10 -demopakettia!',
+        emptyMeta: 'Linkissä ei ole vielä pakettia — kokeile alla Oulu Top 10 tai Oulun kummituskävely -demoa!',
         placesMeta: '{n} kohdetta • Purettu paikallisesti selaimessa',
         mapLink: 'Kartta ↗',
         invalidTitle: 'Virheellinen SpotPack-linkki',
@@ -480,14 +550,29 @@
         playBtn: 'Lataa Google Playsta',
         dlBtn: 'Lataa .json',
         demoBtn: 'Lataa demo: Oulu Top 10',
+        demoGhostBtn: '👻 Demo: Oulun kummituskävely',
         aboutBtn: 'Tietoa SpotBuzzista',
-        explainerHtml: '<strong>Mikä on SpotPack?</strong> Linkin sisään pakattu kohde- ja muistutuskokoelma (ei vaadi palvelinta tai tiliä). Avaa se SpotBuzzissa tuodaksesi kaikki kohteet kerralla omaan kansioonsa.',
+        explainerHtml: '<strong>Mikä on SpotPack?</strong> Linkin sisään pakattu kohde-, matka- tai ääniopaskierros (ei vaadi palvelinta tai tiliä). Avaa se SpotBuzzissa tuodaksesi kaikki kohteet kerralla omaan kansioonsa.',
         note: 'Yksityisyys ensin: Puretaan paikallisesti selaimessa URL-fragmentista. Paina "Avaa SpotBuzzissa" (tai "Lataa .json" → SpotBuzzissa Tuo tiedosto, tai "Kopioi SpotPack-linkki" → Maps-linkki).',
         packerTitle: 'Luo SpotPack JSON:sta / AI:lla',
-        packerDesc: 'Liitä SpotPack-JSON (esim. tekoälyn generoima tai SpotBuzzista viety) pakataksesi sen paikallisesti jaettavaksi linkiksi — mitään ei lähetetä palvelimelle.',
-        topicPlaceholder: 'esim. Tallinnan vanhakaupunki, Saimaan autoretki, Tokion ramen',
-        aiDialogTitle: 'AI-prompti – Paikka tai aihe',
-        aiDialogDesc: 'Kirjoita kaupunki, alue tai reitti. Se lisätään suoraan promptiin ChatGPT:tä, Geminiä tai Claudea varten.',
+        packerDesc: 'Paina alta "Kopioi AI-prompti" luodaksesi paketin ChatGPT:llä, Geminillä tai Claudella, ja liitä saamasi JSON tähän pakataksesi sen jaettavaksi linkiksi — mitään ei lähetetä palvelimelle.',
+        aiIdeasTitle: '✨ Mitä kaikkea AI-promptilla voi tehdä?',
+        aiIdeasItems: [
+          ['👻 Ääniopastetut kummitus- ja historiakävelyt:', 'Tee puhelimesta handsfree-taskuääniopas mihin tahansa kaupunkiin — kun kytket SpotBuzzista Puhutut muistutukset (offline TTS) päälle, tarinat luetaan automaattisesti ääneen perille kävellessäsi!'],
+          ['☕ Matka-, ruoka- ja teemalistat:', 'Kaupungin parhaat kahvilat, klassikkopubit, puutalokorttelit, arkkitehtuuri, katutaide tai elokuvien kuvauspaikat.'],
+          ['🚗 Autoretket ja luontoreitit:', 'Maisematien taukopaikat, majakat, näköalapaikat, uimarannat ja retkeilyreittien laavut.'],
+          ['🧭 Rastit, pelit ja opastus:', 'Polttari- ja synttärirastit, lasten aarteenetsintä, kaupunkisuunnistus tai yhdistysten, koulujen ja museoiden QR-ulkokierrokset.']
+        ],
+        ideaChips: [
+          '👻 Oulun kummituskävely ja historia',
+          '☕ Tallinnan vanhankaupungin kahvilat',
+          '🚗 Saimaan rengastien taukopaikat ja nähtävyydet',
+          '🎬 Helsingin elokuvien kuvauspaikat',
+          '🧭 Lasten aarteenetsintä kaupungin puistoissa'
+        ],
+        topicPlaceholder: 'esim. Oulun kummituskävely, Tallinnan kahvilat, Saimaan autoretki',
+        aiDialogTitle: 'AI-prompti – Kaupunki, reitti tai teema',
+        aiDialogDesc: 'Kirjoita mikä tahansa kaupunki, reitti tai luova teema (matka- ja kahvilalista, ääneen luettava kummitus-/historiakävely, kuvauspaikat, autoretki tai rastikierros) — tai napauta valmista esimerkkiä alta:',
         aiDialogCancel: 'Peruuta',
         aiDialogCopy: 'Kopioi prompti',
         packBtn: 'Pakkaa SpotPack-linkki',
@@ -510,13 +595,13 @@
         packOk: 'Pakattu {n} kohdetta • Linkin pituus: {len} / 3500 merkkiä',
         packWarn: 'Pakattu {n} kohdetta • Linkin pituus: {len} merkkiä (yli 3500 merkkiä — harkitse listan pilkkomista).',
         packErr: 'Virheellinen JSON: ',
-        guideTitle: 'Käyttöohjeet: SpotPack & AI-matkalistat',
-        guideAiHeading: '1. Luo oma matkalista tekoälyllä (30 sekuntia)',
+        guideTitle: 'Käyttöohjeet: SpotPack, AI-listat & teemakävelyt',
+        guideAiHeading: '1. Luo matkalista, kummituskävely tai rastikierros tekoälyllä (30 s)',
         guideAiSteps: [
-          ['Kopioi AI-prompti:', 'Paina yllä "Kopioi AI-prompti", kirjoita kaupunki, alue tai reitti (esim. Tallinnan vanhakaupunki) ja kopioi.'],
+          ['Kopioi AI-prompti:', 'Paina yllä "Kopioi AI-prompti" ja kirjoita aihe — esim. Tallinnan kahvilat, oman kaupunkisi kummitus- ja historiakävely, Saimaan autoretki tai polttari-/aarteenetsintärastit.'],
           ['Generoi tekoälyllä:', 'Liitä prompti ChatGPT:hen, Geminiin tai Claudeen ja kopioi sen tuottama JSON-koodilohko.'],
           ['Pakkaa ja esikatsele:', 'Liitä JSON yllä olevaan kenttään ja paina "Pakkaa SpotPack-linkki" — kaikki kohteet ja hälytyssäteet piirtyvät heti kartalle.'],
-          ['Avaa tai jaa:', 'Paina "Avaa SpotBuzzissa" tuodaksesi listan suoraan sovellukseen, tai "Kopioi SpotPack-linkki" ja lähetä se WhatsAppissa tai Signalissa.']
+          ['Avaa, kuuntele ja jaa:', 'Paina "Avaa SpotBuzzissa" (vinkki: laita Asetuksista Puhutut muistutukset päälle, niin tarinat luetaan ääneen perillä!) tai jaa linkki WhatsAppissa, Signalissa tai QR-koodina.']
         ],
         guideOpenHeading: '2. Saamasi SpotPack-linkin avaaminen',
         guideOpenSteps: [
@@ -525,7 +610,7 @@
           ['Vaihtoehtoinen tuonti:', 'Voit myös kopioida linkin → SpotBuzz → Matkat → Maps-linkki → Liitä, tai ladata .json-tiedoston ja tuoda sen kohdasta Tuo tiedosto.']
         ],
         guidePrivacyTip: '100 % yksityinen (Zero-Server): Paikkasi pakataan selaimessa suoraan linkin loppuosaan (#v1=...) — mitään ei lähetetä millekään palvelimelle.',
-        aiPrompt: 'Luo SpotBuzz-sovellukselle valmis SpotPack-kohdelista aiheesta:\n[AIHE / KAUPUNKI / REITTI]\n\nPalauta validi JSON täsmälleen tällä SpotPack v1 -rakenteella:\n{\n  "v": 1,\n  "t": "Paketin lyhyt nimi (max 50 merkkiä)",\n  "p": [\n    {\n      "n": "Kohteen nimi",\n      "la": 59.4370,\n      "lo": 24.7454,\n      "r": 100,\n      "d": "Lyhyt, kiinnostava kuvaus ja historia ääneen luettavaksi (1–2 lausetta, pelkkä teksti)."\n    }\n  ]\n}\n\nSäännöt:\n- "p": 8–20 kohdetta tarkoilla WGS84-koordinaateilla (ei 0.0, 0.0).\n- TÄRKEÄÄ: Tarkista jokaisen kohteen koordinaatit verkkohaulla / OpenStreetMapista / Google Mapsista (5–6 desimaalia, tarkka rakennus — älä koskaan arvaa koordinaatteja ulkomuistista).\n- "r": hälytyssäde metreinä (50–2000; kävelyyn 80–150, automatkalle 500–1500).\n- "d": pelkkää tekstiä ilman HTML-tageja tai markdownia (max 180 merkkiä).\n- Tulosta JSON yhtenä siistinä koodilohkona (ei kommentteja JSON:n sisällä).\n- Kerro heti koodilohkon jälkeen lyhyesti käyttäjälle, mitä sillä tehdään:\n  1. Kopioi yllä oleva JSON.\n  2. Avaa SpotBuzz -> paina "Maps-linkki" (Tuo linkki tai SpotPack) -> liitä JSON -> paina "Tuo".\n  3. Tai liitä JSON sivulle https://jju567.github.io/spotbuzz-site/s/ pakataksesi sen jaettavaksi linkiksi.'
+        aiPrompt: 'Luo SpotBuzz-sovellukselle valmis SpotPack-kohdelista aiheesta:\n[AIHE / KAUPUNKI / REITTI / TEEMAKÄVELY]\n\nPalauta validi JSON täsmälleen tällä SpotPack v1 -rakenteella:\n{\n  "v": 1,\n  "t": "Paketin lyhyt nimi (max 50 merkkiä)",\n  "p": [\n    {\n      "n": "Kohteen nimi",\n      "la": 59.4370,\n      "lo": 24.7454,\n      "r": 100,\n      "d": "Lyhyt, kiinnostava kuvaus, tarina tai rastivihje ääneen luettavaksi (1–2 lausetta, pelkkä teksti)."\n    }\n  ]\n}\n\nSäännöt:\n- "p": 8–20 kohdetta tarkoilla WGS84-koordinaateilla (ei 0.0, 0.0).\n- TÄRKEÄÄ: Tarkista jokaisen kohteen koordinaatit verkkohaulla / OpenStreetMapista / Google Mapsista (5–6 desimaalia, tarkka rakennus — älä koskaan arvaa koordinaatteja ulkomuistista).\n- "r": hälytyssäde metreinä (50–2000; tiivis keskusta/kävelykierros 60–120, automatkalle 500–1500).\n- "d": pelkkää tekstiä ilman HTML-tageja tai markdownia (max 180 merkkiä), itsenäisenä minitarinana, vinkkinä tai rastivihjeenä perille saavuttaessa ääneen luettavaksi.\n- Tulosta JSON yhtenä siistinä koodilohkona (ei kommentteja JSON:n sisällä).\n- Kerro heti koodilohkon jälkeen lyhyesti käyttäjälle, mitä sillä tehdään:\n  1. Kopioi yllä oleva JSON.\n  2. Avaa SpotBuzz -> paina "Maps-linkki" (Tuo linkki tai SpotPack) -> liitä JSON -> paina "Tuo" (kytke Asetuksista Puhutut muistutukset päälle, jos haluat kuulla tarinat ääneen perillä!).\n  3. Tai liitä JSON sivulle https://jju567.github.io/spotbuzz-site/s/ pakataksesi sen jaettavaksi linkiksi.'
       }
     };
 
@@ -953,11 +1038,16 @@
       document.getElementById('btn-copy').textContent = t.copyBtn;
       document.getElementById('btn-dl').textContent = t.dlBtn;
       document.getElementById('btn-demo').textContent = t.demoBtn;
+      document.getElementById('btn-demo-ghost').textContent = t.demoGhostBtn;
       document.getElementById('btn-about').textContent = t.aboutBtn;
       document.getElementById('spotpack-explainer').innerHTML = t.explainerHtml;
       document.getElementById('pack-note').textContent = t.note;
       document.getElementById('packer-title').textContent = t.packerTitle;
       document.getElementById('packer-desc').textContent = t.packerDesc;
+      document.getElementById('ai-ideas-title').textContent = t.aiIdeasTitle;
+      fillGuideSteps('ai-ideas-list', t.aiIdeasItems);
+      renderIdeaChips('packer-idea-chips', t.ideaChips, true);
+      renderIdeaChips('dialog-idea-chips', t.ideaChips, false);
       document.getElementById('ai-dialog-title').textContent = t.aiDialogTitle;
       document.getElementById('ai-dialog-desc').textContent = t.aiDialogDesc;
       document.getElementById('ai-dialog-topic').placeholder = t.topicPlaceholder;
@@ -1003,6 +1093,7 @@
       var copyBtn = document.getElementById('btn-copy');
       var dlBtn = document.getElementById('btn-dl');
       var demoBtn = document.getElementById('btn-demo');
+      var demoGhostBtn = document.getElementById('btn-demo-ghost');
       listEl.innerHTML = '';
       currentPack = null;
       currentValidPlaces = [];
@@ -1024,6 +1115,7 @@
         copyBtn.style.display = 'none';
         dlBtn.style.display = 'none';
         demoBtn.style.display = 'inline-flex';
+        if (demoGhostBtn) demoGhostBtn.style.display = 'inline-flex';
         return;
       }
       openBtn.href = 'spotbuzz://s#v1=' + match[1];
@@ -1031,6 +1123,7 @@
       if (verifyBtn) verifyBtn.style.display = 'inline-flex';
       copyBtn.style.display = 'inline-flex';
       demoBtn.style.display = 'none';
+      if (demoGhostBtn) demoGhostBtn.style.display = 'none';
       try {
         var compressed = b64UrlToBytes(match[1]);
         var ds = new DecompressionStream('gzip');
@@ -1115,6 +1208,37 @@
 
     function loadDemo() {
       window.location.hash = DEMO_HASH;
+    }
+
+    function loadGhostDemo() {
+      window.location.hash = currentLang === 'fi' ? GHOST_DEMO_HASH_FI : GHOST_DEMO_HASH_EN;
+    }
+
+    function stripLeadingEmoji(label) {
+      return String(label || '').replace(/^[^\p{L}\p{N}]+/u, '').trim();
+    }
+
+    function renderIdeaChips(containerId, chips, openDialogOnClick) {
+      var wrap = document.getElementById(containerId);
+      if (!wrap) return;
+      wrap.innerHTML = '';
+      (chips || []).forEach(function (label) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'idea-chip';
+        btn.textContent = label;
+        btn.addEventListener('click', function () {
+          var cleanTopic = stripLeadingEmoji(label);
+          var input = document.getElementById('ai-dialog-topic');
+          if (input) input.value = cleanTopic;
+          if (openDialogOnClick) {
+            openAiPromptDialog(cleanTopic);
+          } else if (input) {
+            input.focus();
+          }
+        });
+        wrap.appendChild(btn);
+      });
     }
 
     function downloadJson() {
@@ -1240,9 +1364,12 @@
       }
     }
 
-    function openAiPromptDialog() {
+    function openAiPromptDialog(prefillTopic) {
       var dlg = document.getElementById('ai-prompt-dialog');
       var input = document.getElementById('ai-dialog-topic');
+      if (typeof prefillTopic === 'string' && input) {
+        input.value = prefillTopic;
+      }
       if (dlg && typeof dlg.showModal === 'function') {
         dlg.showModal();
         if (input) {
