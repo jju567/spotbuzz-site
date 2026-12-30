@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpotBuzz – SpotPack Routes</title>
+  <meta name="description" content="Curated voice-ready SpotPack walking routes for SpotBuzz. Open directly in the app or share with friends." />
+  <style>
+    :root {
+      --bg: #070d18;
+      --surface: #0f192d;
+      --surface-hover: #16233d;
+      --stroke: #223557;
+      --text: #eef3fc;
+      --muted: #93a9cf;
+      --accent: #38bdf8;
+      --accent-ink: #04131f;
+      --ok: #34d399;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(56, 189, 248, 0.14), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(52, 211, 153, 0.08), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 48px;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .radar-dot {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .radar-dot svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 22px;
+    }
+
+    .lang-btn {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .lang-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+    }
+
+    .section-label {
+      margin: 24px 0 12px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: var(--surface-hover);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      letter-spacing: -0.01em;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin: 0;
+    }
+
+    .summary {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #d6e2f7;
+      flex: 1;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: opacity 0.15s, border-color 0.15s, background 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-primary:hover { opacity: 0.9; }
+
+    .btn-secondary {
+      flex: 0 0 auto;
+      background: transparent;
+      color: var(--text);
+      border-color: var(--stroke);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .notice {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--stroke);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 14px;
+      border-top: 1px solid var(--stroke);
+      color: var(--muted);
+      font-size: 0.72rem;
+      line-height: 1.4;
+      opacity: 0.78;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../">
+        <div class="radar-dot" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 12 L18 6"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 id="pageTitle">SpotBuzz SpotPacks</h1>
+          <p class="subtitle" id="pageSubtitle">Ready-to-walk voice routes. Open directly in SpotBuzz.</p>
+        </div>
+      </a>
+    </header>
+
+    <nav class="lang-bar" id="langBar" aria-label="Language"></nav>
+
+    <main id="content">
+      <div class="notice" id="loadingNotice">Loading routes…</div>
+    </main>
+
+    <footer>
+      <div id="privacyNote">
+        Anonymous click stats only; no cookies, IP addresses, or location data are stored.
+      </div>
+      <div>
+        <a href="../privacy.html" id="privacyLink">Privacy Policy</a>
+        &middot;
+        <a href="../s/">Preview / Create SpotPack</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const LANG_LABELS = {
+      all: "All",
+      fi: "Suomi",
+      en: "English",
+      de: "Deutsch",
+      es: "Español",
+      fr: "Français",
+      sv: "Svenska",
+    };
+
+    const UI_TEXT = {
+      en: {
+        title: "SpotBuzz SpotPacks",
+        subtitle: "Ready-to-walk voice routes. Open directly in SpotBuzz.",
+        recommended: "Recommended for your language",
+        other: "More routes",
+        openBtn: "Open in SpotBuzz",
+        copyBtn: "Copy link",
+        copiedBtn: "Copied",
+        spots: (n) => `${n} spots`,
+        opens: (n) => `Opened ${n} times`,
+        empty: "No routes found yet.",
+        fallback: "No routes in this language yet — showing English routes.",
+        loadError: "Could not load the route catalog. Please try again later.",
+        privacy: "Anonymous route click stats only. No cookies, IP addresses, or location data.",
+        privacyLink: "Privacy Policy",
+      },
+      fi: {
+        title: "SpotBuzz-reittipaketit",
+        subtitle: "Valmiit ääniopastetut kävelyreitit. Avaa suoraan SpotBuzzissa.",
+        recommended: "Suositellut omalla kielelläsi",
+        other: "Muut reitit",
+        openBtn: "Avaa SpotBuzzissa",
+        copyBtn: "Kopioi linkki",
+        copiedBtn: "Kopioitu",
+        spots: (n) => `${n} kohdetta`,
+        opens: (n) => `Avattu ${n} kertaa`,
+        empty: "Reittejä ei löytynyt vielä.",
+        fallback: "Tälle kielelle ei ole vielä omia reittejä — näytetään englanninkieliset.",
+        loadError: "Reittikatalogin lataus epäonnistui. Yritä hetken kuluttua uudelleen.",
+        privacy: "Vain anonyymi reittiklikkausten määrä. Ei evästeitä, IP-osoitteita tai sijaintitietoja.",
+        privacyLink: "Tietosuojaseloste",
+      },
+      de: {
+        title: "SpotBuzz SpotPacks",
+        subtitle: "Fertige Audio-Rundgänge. Direkt in SpotBuzz öffnen.",
+        recommended: "Empfohlen für deine Sprache",
+        other: "Weitere Routen",
+        openBtn: "In SpotBuzz öffnen",
+        copyBtn: "Link kopieren",
+        copiedBtn: "Kopiert",
+        spots: (n) => `${n} Stationen`,
+        opens: (n) => `${n}-mal geöffnet`,
+        empty: "Noch keine Routen vorhanden.",
+        fallback: "Noch keine Routen in dieser Sprache — englische Routen werden angezeigt.",
+        loadError: "Der Routenkatalog konnte nicht geladen werden.",
+        privacy: "Nur anonyme Routen-Klickstatistik. Keine Cookies, IP-Adressen oder Standortdaten.",
+        privacyLink: "Datenschutz",
+      },
+      es: {
+        title: "SpotBuzz SpotPacks",
+        subtitle: "Rutas listas con audio. Ábrelas directamente en SpotBuzz.",
+        recommended: "Recomendadas en tu idioma",
+        other: "Más rutas",
+        openBtn: "Abrir en SpotBuzz",
+        copyBtn: "Copiar enlace",
+        copiedBtn: "Copiado",
+        spots: (n) => `${n} lugares`,
+        opens: (n) => `Abierto ${n} veces`,
+        empty: "Aún no hay rutas disponibles.",
+        fallback: "Aún no hay rutas en este idioma — mostrando rutas en inglés.",
+        loadError: "No se pudo cargar el catálogo de rutas.",
+        privacy: "Solo estadísticas anónimas de clics. Sin cookies, IP ni datos de ubicación.",
+        privacyLink: "Privacidad",
+      },
+      fr: {
+        title: "SpotBuzz SpotPacks",
+        subtitle: "Parcours audio prêts à l'emploi. Ouvrez-les dans SpotBuzz.",
+        recommended: "Recommandés dans votre langue",
+        other: "Autres parcours",
+        openBtn: "Ouvrir dans SpotBuzz",
+        copyBtn: "Copier le lien",
+        copiedBtn: "Copié",
+        spots: (n) => `${n} étapes`,
+        opens: (n) => `Ouvert ${n} fois`,
+        empty: "Aucun parcours disponible pour le moment.",
+        fallback: "Aucun parcours dans cette langue — affichage des parcours en anglais.",
+        loadError: "Impossible de charger le catalogue.",
+        privacy: "Statistiques de clics anonymes uniquement. Sans cookies, IP ni localisation.",
+        privacyLink: "Confidentialité",
+      },
+      sv: {
+        title: "SpotBuzz SpotPacks",
+        subtitle: "Färdiga röstguidade promenader. Öppna direkt i SpotBuzz.",
+        recommended: "Rekommenderat på ditt språk",
+        other: "Fler rutter",
+        openBtn: "Öppna i SpotBuzz",
+        copyBtn: "Kopiera länk",
+        copiedBtn: "Kopierad",
+        spots: (n) => `${n} stopp`,
+        opens: (n) => `Öppnad ${n} gånger`,
+        empty: "Inga rutter hittades ännu.",
+        fallback: "Inga rutter på detta språk ännu — visar engelska rutter.",
+        loadError: "Kunde inte ladda ruttkatalogen.",
+        privacy: "Endast anonym klickstatistik. Inga cookies, IP-adresser eller platsdata.",
+        privacyLink: "Integritetspolicy",
+      },
+    };
+
+    const SLUG_RE = /^[a-z0-9][a-z0-9_-]{1,63}$/;
+    let catalog = null;
+    let activeLang = "en";
+
+    function normalizeLang(raw) {
+      const clean = String(raw || "").trim().toLowerCase().split(/[-_]/)[0];
+      return /^[a-z]{2}$/.test(clean) ? clean : "en";
+    }
+
+    function detectInitialLang() {
+      const params = new URLSearchParams(window.location.search);
+      const fromUrl = params.get("lang");
+      if (fromUrl) return normalizeLang(fromUrl);
+      return normalizeLang(navigator.language || "en");
+    }
+
+    function t() {
+      return UI_TEXT[activeLang] || UI_TEXT.en;
+    }
+
+    function applyUiText() {
+      const strings = t();
+      document.documentElement.lang = activeLang === "all" ? "en" : activeLang;
+      document.getElementById("pageTitle").textContent = strings.title;
+      document.getElementById("pageSubtitle").textContent = strings.subtitle;
+      document.getElementById("privacyNote").textContent = strings.privacy;
+      document.getElementById("privacyLink").textContent = strings.privacyLink;
+    }
+
+    function trackPackClick(slug) {
+      if (!catalog || !catalog.statsApi || !SLUG_RE.test(slug)) return;
+      const endpoint = `${catalog.statsApi.replace(/\/$/, "")}/hit?pack=${encodeURIComponent(slug)}`;
+      try {
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon(endpoint);
+        } else {
+          fetch(endpoint, { method: "POST", keepalive: true }).catch(() => {});
+        }
+      } catch (_) {
+        // Älä koskaan estä linkin avautumista
+      }
+    }
+
+    function createCard(pack) {
+      const strings = t();
+      const card = document.createElement("article");
+      card.className = "card";
+
+      const top = document.createElement("div");
+      top.className = "card-top";
+      const badge = document.createElement("span");
+      badge.className = "badge";
+      badge.textContent = pack.lang;
+      const countSpan = document.createElement("span");
+      countSpan.textContent = strings.spots(pack.count);
+      top.append(badge, countSpan);
+
+      const title = document.createElement("h2");
+      title.textContent = pack.title;
+
+      const meta = document.createElement("p");
+      meta.className = "meta";
+      meta.textContent = `${pack.city}, ${pack.country} · ${pack.theme}`;
+
+      const summary = document.createElement("p");
+      summary.className = "summary";
+      summary.textContent = pack.summary;
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+
+      const openLink = document.createElement("a");
+      openLink.className = "btn-primary";
+      openLink.href = pack.url;
+      openLink.textContent = strings.openBtn;
+      openLink.addEventListener("click", () => {
+        trackPackClick(pack.slug);
+      });
+
+      const copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.className = "btn-secondary";
+      copyBtn.textContent = strings.copyBtn;
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(pack.url);
+          copyBtn.textContent = strings.copiedBtn;
+          setTimeout(() => {
+            copyBtn.textContent = strings.copyBtn;
+          }, 1800);
+        } catch (_) {
+          window.prompt(strings.copyBtn, pack.url);
+        }
+      });
+
+      actions.append(openLink, copyBtn);
+      card.append(top, title, meta, summary, actions);
+      return card;
+    }
+
+    function renderLangBar() {
+      const bar = document.getElementById("langBar");
+      bar.replaceChildren();
+      const availableLangs = Array.from(new Set(catalog.packs.map((p) => p.lang)));
+      const options = [...availableLangs, "all"];
+      for (const code of options) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "lang-btn" + (code === activeLang ? " active" : "");
+        btn.textContent = LANG_LABELS[code] || code.toUpperCase();
+        btn.addEventListener("click", () => {
+          activeLang = code;
+          const url = new URL(window.location.href);
+          if (code === "all") {
+            url.searchParams.delete("lang");
+          } else {
+            url.searchParams.set("lang", code);
+          }
+          window.history.replaceState({}, "", url.toString());
+          render();
+        });
+        bar.appendChild(btn);
+      }
+    }
+
+    function renderSection(headingText, packs) {
+      const frag = document.createDocumentFragment();
+      if (!packs.length) return frag;
+      const heading = document.createElement("h3");
+      heading.className = "section-label";
+      heading.textContent = headingText;
+      const grid = document.createElement("div");
+      grid.className = "grid";
+      for (const pack of packs) {
+        grid.appendChild(createCard(pack));
+      }
+      frag.append(heading, grid);
+      return frag;
+    }
+
+    function render() {
+      applyUiText();
+      renderLangBar();
+      const strings = t();
+      const container = document.getElementById("content");
+      container.replaceChildren();
+
+      if (!catalog || !catalog.packs.length) {
+        const empty = document.createElement("div");
+        empty.className = "notice";
+        empty.textContent = strings.empty;
+        container.appendChild(empty);
+        return;
+      }
+
+      if (activeLang === "all") {
+        container.appendChild(renderSection(strings.other, catalog.packs));
+        return;
+      }
+
+      const exact = catalog.packs.filter((p) => p.lang === activeLang);
+      const others = catalog.packs.filter((p) => p.lang !== activeLang);
+
+      if (exact.length > 0) {
+        container.appendChild(renderSection(strings.recommended, exact));
+        if (others.length > 0) {
+          container.appendChild(renderSection(strings.other, others));
+        }
+      } else {
+        const defaultLang = catalog.defaultLang || "en";
+        const fallback = catalog.packs.filter((p) => p.lang === defaultLang);
+        const rest = catalog.packs.filter((p) => p.lang !== defaultLang);
+        const notice = document.createElement("div");
+        notice.className = "notice";
+        notice.textContent = strings.fallback;
+        container.appendChild(notice);
+        container.appendChild(renderSection(strings.recommended, fallback));
+        if (rest.length > 0) {
+          container.appendChild(renderSection(strings.other, rest));
+        }
+      }
+    }
+
+    async function init() {
+      activeLang = detectInitialLang();
+      applyUiText();
+      try {
+        const res = await fetch("./packs.json", { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        catalog = await res.json();
+        render();
+      } catch (_) {
+        const container = document.getElementById("content");
+        const err = document.createElement("div");
+        err.className = "notice";
+        err.textContent = t().loadError;
+        container.replaceChildren(err);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

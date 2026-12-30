@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "defaultLang": "en",
+  "statsApi": "https://spotbuzz-stats.jarmo-juntunen.workers.dev",
+  "packs": [
+    {
+      "slug": "fi-oulu-ghost",
+      "lang": "fi",
+      "city": "Oulu",
+      "country": "Suomi",
+      "theme": "Historia & kummitukset",
+      "title": "Oulun kummituskävely ja historia",
+      "summary": "Yön, historian ja sopivan kuivan huumorin tarinoita Oulun keskustassa Linnansaarelta Intiöön.",
+      "count": 9,
+      "url": "https://jju567.github.io/spotbuzz-site/s#v1=H4sIAAAAAAAC_21VQY7jNhD8SkOnDeAYY4_tkX1PsEk2CZDNLhAEOTQwRNQmRQoiKUBZ7G98yQfmA_pYqmlPLM_MRbJkil3VVV38Ug3VYbWoUnWofs0ue7K5bSXlaKfTYNxIR6ZGYgq9cLWouurw55fK_7_aifdM7z7ozUfmXr7BKsfVYbdd3q129T2eQnVYb5eb3X6Hp0d8-zkH_Wy13d9RZ_ock0kpXzbrp9NxOjVJKLLjlr1EixVY_rC_X9Lv06mdTp4SW8HinJNY4xwqMxkhy9gDi22IltlTlGOQlJgp5tCXN9NpOhnvtarxxM6ZZfV1MWeVcmglWOmtDXM6m4f1lc7Dtr7SecROq3q9RpXcd-yCJ5BwViv4kGPMic77UTQSQ6CBfQM0DefEObaKrFNkzk2nJf0YInEEMbCyGaAyTU8SxS8oBRlC0vVeROsGZ7AZNhRF3kMsc-Qrpe979v9M_3r9F8Bu-Gw2Mz739X5R9dVhf3emde6F4pS2UxwyiO4ARwzK2Kkm9Xq_pE_ovw24PGPVm2lbfuawUHTW6h7iExqQpic_gCykKXITHspv_HyD1qVZqTTWqXtgGH4pm-XcZf83KrzkuXqY8VztN2eC3_kkEZU-mtxzg11VLZgO-CLTMTcKD4DpGEC03i3pZ9gNlkw0iIGZEhBBlKG8kCaNZ_RQdRxUKoA0AmZJyeg30NYqR2g9jmCLiokcmpRfkfkwRlPIWrnlstvOuWzXN5oVK5Zhqe9XapVWvFovYE9C6QRHqnpRIqdw1DZ3UjQ6Ymp6wews6TO6Xf6DVb0YzQSs4Wwj0AZlm9TwXsnAlKgnZ5nacXpqplNMozcCeqR84wh9r-w-5SizjtO73xh6Wcb8b26y4363m2XHtn5FtERIXW-oZ2uKIzI1ISEMhBSbUGt64zXI5Aigaip4N5l-4C7g0pvyrhfTMMwJXgIPowF_KG7TY3AgDiygs1aaQ0MQKkZvmNus8iPAnEWN87zLt_B29im85c2OG6SN3JC8m5MsPn1Tzf2dqgkIACSPrAiQMghoB3XLrtcuyGVgioRoATxgog09zOjOjC9BY5b0y2jHiyGNC5ipQaeH0nMSUVDoaAIMUAbBz5i9z_AOMj-pRQxyNRl0CwXnDPereubX3eYyex_1rMCx0mW96rydDx5gFEJWBHRb4zEP4ljnptVYfF_uOCFi1I4HjaQikw0NPtBWqUIaPyWMLrZFeKlSsCgrCx0GtDEq7nIa2NC2xqfb3Dzrds1nevcD8mJ6ujHpZkbunJ6r9SvxHurZKDrTYfpe-hBiqDdVLcudHkzl3ZJ-QtD0wcZn1QDSgNCtQoM0j0HnL1vWzGzEHZUfl9N7RALBLTh8JKGZ8AhI_vX1P2K6qrP7BwAA",
+      "urlLength": 1436
+    },
+    {
+      "slug": "en-edinburgh-pubs",
+      "lang": "en",
+      "city": "Edinburgh",
+      "country": "United Kingdom",
+      "theme": "Historic Pubs",
+      "title": "Edinburgh Classic Pubs",
+      "summary": "Seven legendary historic pubs from the Royal Mile to New Town — hydration strongly encouraged.",
+      "count": 7,
+      "url": "https://jju567.github.io/spotbuzz-site/s#v1=H4sIAAAAAAAC_12UT2_bOBDFv8pAl1xkI46txPYxzu5mg21apEaD3WIPI3EssaI4KklFVYt-9w5lB7EK-CDzz-j35s3Tj-Ql2S7SJCTb5A-lbd65soKdQe91AR-63Cdp0ibbzz8SK0f2FcFzpQPBPboAf1sr2waTbZbNN6ubbCX_ONnOlvPF5nq9TBOXbDeXaaLk7kdyL9qWECrtfBjAcIHGg7bwl5PXNehqCuC1LQgW2eJ6Dh9YFp44J3nVbeesB-XQ1lCRIwjMKbSOx5ols4KAXsBywiAHCZXRlvw8-Zm-sd9yD7fozqHXq-wMerVYj9DrE_RrJwSrNAQNmgBoFRToa0BZabsc2MIz-RCrz-E_cgz7Tz6F7_GpdRRIJKXjtQO6CC517AB9pX2tycsKOPKErqhiO9gS4CGQs8z2jf-OsJA33TpWmi487PFFjpxL2VyfKbnaTLr_iA2pY1lxgOILWyoC5qKhwFxaFRqsZTNiWl1WAeIsGAHuKxYs32onFR6oHowZT90PiubSTukPGjOMZdnpUls00LOrZ0YfCHSTo0FpwdSKB453HjpV0kTDuRvLzcSMf7ifib1RSEEmosXuV1opspFQKykr2x523Lkwh3daMAd5lpFBFX2KjD0OcjqFsQN6RD_teJIOK3DcWTWlvUdziPfuufPnvNnlzRvven0z4d1rcdkH1G4mk9keaU-Fuhb-NOSr09jvDHtp5r_cQcENvY54tCkcFRgq_StnpY05DpRUH2TkCxSscavVNkAvzXjj36G48MSDuLLTrhDDpxHIluvz3F6uriaT895ZlFwt1tdL-KSLIBajBXEZWvFVwtrrUI0yrRhTxsCMaDyIaOdjjCVC-WlADjIJOopqx7vhNSGjTxci-ksnmxWOsY5J-Nrpopbga1tPLXn_7cBO_a7l6myAri6zbDFx5JFnlq0n-cEj9bDn3h4_RBJJFekaMRjyQT5tYz7YwRPlnai4Y3sRgL7FVWjkezNA4bRYVZiOJO0jN4Jno9XRhdgEoRd3v8Qpb8gGUfD_z180RwnzdAUAAA",
+      "urlLength": 1098
+    },
+    {
+      "slug": "de-berlin-history",
+      "lang": "de",
+      "city": "Berlin",
+      "country": "Deutschland",
+      "theme": "Geschichte",
+      "title": "Berlins Geschichte zu Fuß",
+      "summary": "Sieben historische Stationen vom Brandenburger Tor bis Checkpoint Charlie — mit Augenzwinkern.",
+      "count": 7,
+      "url": "https://jju567.github.io/spotbuzz-site/s#v1=H4sIAAAAAAAC_2VUy47jNhD8lYbOhmFb65Fnjt7ZTLBGkk2cbA5BDpTVkghRpMHHBNFigXzE3nPxN-xpbvqTfEmKtMejSS4GjSa7q7qq9Cl7zO6Ws8xnd9mWrZLa0QO7QysPrWcaAn0Txr-zWXbM7n77lOl4zQpdsS6DbdjSz8aiqkR2t17N18ubVYF_Bj3zeV4U-GNxXi1mWYWn79De0_7PvjSKqviapQq6mVHLAeN-Fa0dGKNZpzLutyz9nO4l049BVFY2go7Cdp5aiQsOVVoWtzkFXVErPGlzaEnjOkuNLntvRT2w96yo5M70Pet59nl2pvJTnOW8aFzD5XgKFU-5bG7WEy43yzOX_MJlL_0AkI62GM2xCc494JRsx6e294D3oITrwvHIak7fJryHVgRPlXD00agO7zV9MEp62bHVVIYIZzyVCrjo0WgyJW4M4QXyPeuuF4rq8clSFXna3tiKPe69D7Hfu2DNUbgpk3wzVWVT5K9luQecPTbEumZVkQiOVvNiuaQte6NLNX49dGjMVmrN1keWcZzUdLYMCZ2g_HCswTEKp4WXRgvlzCCFks5Ll0T9yLa0HI8vjB5YV8JClz7q-gr2egL7dpX_z0yXaeg9foWz4jLVePIDPy8hCbIzegDsNvKKNhn-YEm1gBMl9vUM7d5Eazwz6kVDHHcPs_bsLdj989cXKNHLpHay3wuH8ytAQZcpg9vF5srgzWK5uP3P4tH2aMcTsiYbpp20gIL914nWd8Fx6B0yE80rIbFPnoi1XXLVxeTeKGhHW7imO2dlVSygaKijecZTG6umruUgWSmCLPSLVSKUzh2N9S80vpedUUJ2CcerWG9WEx7FennG__zFGE_KYynRjK3AUV-5yJ4uTR-xMH8NQowqamhH7xH6NmYIzhIg4mCnhuv4o9PSBVKR_LWFgmihpu552_KhOxqpPb1tBeBMcS-KN_nEQYt8c8V9jahlPYxPCG2DiSnQu0SBdhAdmQbg9G2KmcW6hyjU3o9Ph-7ilVmyP_exSh-Ec8DYR3GSxWAuSBZLexMeWUtLiAPw__75X5gEWwl8BQAA",
+      "urlLength": 1120
+    },
+    {
+      "slug": "es-madrid-stories",
+      "lang": "es",
+      "city": "Madrid",
+      "country": "España",
+      "theme": "Historia y leyendas",
+      "title": "Madrid Histórico a Pie",
+      "summary": "Siete rincones emblemáticos con historia, leyendas y un toque de humor castizo.",
+      "count": 7,
+      "url": "https://jju567.github.io/spotbuzz-site/s#v1=H4sIAAAAAAAC_12UW47aWBCGt1LyM0G4IUDzFmUi5SImrclFI0V5KOxq90HHLqdsI9FRpFnEbCALyMOol8BOZiXz1wEJmBeLc6v6_6qv-J7tslU-yvpsla25tFDS69D1hycLhRLTXZBslLXZ6sv3rMGdu0GsZyol0geNOIqcrWaT8SyfL-dYabZ6Nh0vJtPlcpQZQueTUVbi4bsQD0-19KZUCD6l0Kuu5cM_PKYX34bDL4pMlTS90C5II8gtdSuPbFSwmfRi3I3ogfG6E7rXXjvaU6F1WpdaCA077qgLDXFvXHHTsx9JQ79r8SAIu-Vx9mN0chL5kWnNe7VLG8-ntxc2Ftcmjm_cfBeqqPTn5zdv6Nvgknfh8ETQUnCp0HkfpOuhxoSjuNDtEIqg3Zhe654QoPbEVBrXMNohZhHKYBDbm8BxxL4FvINvQ9Kz7vUxhxfwAze0DtUg8drB4sLB7eQmeVieLLzVvTugh4DA6hU09Juj7-W3-XxMdxJDhSO9h-J0EKnlTnSV1KEhnUZnow6-2FPHEcoLaSDror7wAMf0hxyDH-m6ImYxOwvNp_Oj0Hx2Uro-_PS6EArSIVf0PKjov3_9TaHmKjRMrVgpRr4dI-9wjxNKpQvVMQijJP6oxHtBtUetjBtEdgYH05bpfYHy4xHHs4GX3Av6k8SDzRexHnCFr0q9yC8czJ7fXuPyka10Kk5GhuaEDYhEW2s4cD73wOaxQIZkFNiE6Jx8cn82yIbRq9NEps45bwXXm4DiY6ltaMAeYuvGklKwpAbHvonGMbJilEz-zz4ev7fgI3fpaTm96srNtaXPEnxEHe5-4GTLZA_dlYJ7Chv2nMaugx-1Fz7xk1ow8o4pPh37xR4jqskPF9gwbWjDW7QGdEXaevV-NWfVH-EiJvB_k41eonQzm1wwny_m-bXqT17w9Fiq0DoL5xnGBENGGkF66bOgVCtIgIg2OAAg_fQDfTtSjCEx3fAmSp3-sXyeZas-GcNOGkzDllPXTSo4T2Px9cd_aA1jamwFAAA",
+      "urlLength": 1079
+    },
+    {
+      "slug": "fr-paris-legends",
+      "lang": "fr",
+      "city": "Paris",
+      "country": "France",
+      "theme": "Histoire & légendes",
+      "title": "Légendes de Paris à pied",
+      "summary": "Sept lieux emblématiques de Notre-Dame au Panthéon, avec un petit sourire parisien.",
+      "count": 7,
+      "url": "https://jju567.github.io/spotbuzz-site/s#v1=H4sIAAAAAAAC_11US47bNhi-yg9tvNEYfiq2d-2kRQdwgiSDDgoUXdDSb4sFRSp8CJMJAuQOyQGKbDKaawi9SE_Sj7LrkbsRZJP6-T35MWmSzTRNfLJJtl17YF2wo4LpjbDSUfcX1ZKLJE3qZPP7x0Rj27XwZdcWViim18ZbvnopKj5_g71KJJvFarxaztYL_DLJZjaeLyeTZZpYnDabpEkRB5W8vypGf38JjWU6GF_K94EpN1XFOu9aYk3TaTYf063RVAvbAJHYWemZcHZtpPb00LXWUARtTfBH7D9boXOmfz5_JVl0rVDkJDUmOKpt1_rI8YE0JggwfAIDqtkWYZx8So8UbwVG89V1KWpWioeUlvP1mdJisV73lNYnRm-D1A9MVfeIoT2URnorwj117U6ZIJ0T2mMh0G83NzcMXN1jrnhMr7onaIhVRypo9icmziiWKu1xQwB-uOppwBbFDVtSgjwY8DP0NwaivOawH4LOlrNn0JPV7Ih2GzXE7qilwlSIJiH52Xw3EnXPP-44z8V6DSI0zSYvxrQdlaEywZIoKqmlA1sv97SHA913Ef2K8wCz6trKSDtE-sGKSmIVamxNzMAAcjZZP-s8X64Wl9H5CclYr9YpeZh-givIdt8UYpMDKjzNo4pUn0-BGWwBgH4IfwJxAeQyjc47oxGGPg_WnzwQVJfGmwFaJXLuc3Zn3IEvYr7M5mesGRJyiXUrhvLGY_pRldEBOfexRv9JnpLIS266lvvsZ9PZmO5k7o2lX8LBIE2NkJ5kDuAY8T5IskhzD1cEh7zACTUq2e6YvO0ewUR6j4qIC-mvxR46xaYocyH7cjF9bux8lh2prE5M3nEd55A6XhT9O4bcQja8sacfWYQGLsdciKKQXqK4sDeP56XUZwk4HeAjD32REXba9QYg4nvF9_ETPB1q6mX8YuAByoOrx-gB4kU2HRQy-_8d83IkdsYW6N9BSQjUR7fEDSMOEco9HZDUwhG7GnAGt0caX--M8j1LFO4VDGK6DniO6VdNO3CFA-AuUcRD1-oos0KlogfISfxLsgP8Pz79Cwvr9UFnBQAA",
+      "urlLength": 1120
+    },
+    {
+      "slug": "sv-stockholm-oldtown",
+      "lang": "sv",
+      "city": "Stockholm",
+      "country": "Sverige",
+      "theme": "Historia & sägner",
+      "title": "Gamla stans hemligheter",
+      "summary": "Sju klassiska stopp och historiska berättelser med glimten i ögat i Gamla stan.",
+      "count": 7,
+      "url": "https://jju567.github.io/spotbuzz-site/s#v1=H4sIAAAAAAAC_22UXW7bRhSFt3LBZ5XQTyRbeiyKuIlRoIj9FuThUnNJjjkcEvND1A0CdBFFVmA_ZAPeAHfSlfQM5VQUGkCCMBrO5XfOPXc-Z0N2WC2ykB2yG24Nkw9sPdXSGl3VEsRli6zPDh8_ZxbP3EZbYQOPmS4ECdg0nB22-3yz3u03WHWod50vr5ar3SJzWKyXi0zh6Ph1EEde_qijVY7JxZb--etvMo_HhiloY6gVRRwCFeLD-NS2TIO05Dt88YjitvWx4px-fqyqQFKCjgrHVoklTfdO6NZ1tnM0Pjta7fZXefZlcQK_C51rHl3Ddo68vdrNkTf7CXn_Sowzx6buTOtpfDIKztBUgko3PluCsuVPgY2EnH4dnxw1YO7Z0R3bJtDN-AI06o41QW4DxLJzoeSJlwZ2DwJJFUUYTqVuuOfoL4HxqS493s5xr9cXuG_BUFUmGQgjxQSt4CtKTL52w_hkA2MPXA3V2mNLf9dSmE4VrCTQarte5vQukSVN6S8wp577IKjkA8FEMUU0RnqnPeT_B_0eR2zfPTRyAb1dzbDXm-2EvfvuMmKhK_HUapss7spSbDiFrImmD9EtqIBtVEobOktHbOs2RZPq8aXK6dZw3zPVcYgTLgQSTk3pSvZzg7JKV-THZ1KRtE1KtPfoVY28tGcB948paf8PypvVeiYB0boMSmo404244KLyrylJridAajrgOd9raIBIC3BEusacMXokNqcPohACBbwBWIkOyxoS0m-BtCMxkgYDFQzy08LnRs7YvyHwAQm7d134U1eeKoduq7mCzXIe9fXV_rIJ56j7ls3U61ONw8l7q0PQ3dz7wonK6XdxpSDtAcEo2PLrVILFaNSYelEJJI8vnky0x7qIZTl-O7N_0Eqxm979A99312fq3ZvdifYXIT-InVqFC4md5SSZh_l4ehNxQREPs0GdeuIhhXwvwaeMVQ8xPKTYpnlAK-7STeS5TfXQqtPFNL8aQ7Kl8mIg4dOXfwGA2OcqQQUAAA",
+      "urlLength": 1066
+    }
+  ]
+}
