@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy – SpotBuzz (ReissuTutka)</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -63,23 +62,12 @@
     }
     ul { padding-left: 1.3rem; }
     hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
-    .email-reveal {
-      background: transparent;
-      color: var(--accent);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 2px 10px;
-      font: inherit;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-    .email-reveal:hover { border-color: var(--accent); }
   </style>
 </head>
 <body>
   <main>
     <h1>Privacy Policy / Tietosuojaseloste</h1>
-    <p class="meta"><strong>App:</strong> SpotBuzz (ReissuTutka) &nbsp;|&nbsp; <strong>Last updated:</strong> 2026-11-24</p>
+    <p class="meta"><strong>App:</strong> SpotBuzz (ReissuTutka) &nbsp;|&nbsp; <strong>Last updated:</strong> 2026-12-08</p>
 
     <div class="lang-nav">
       <a href="#en">English</a>
@@ -94,7 +82,7 @@
       <h2>1. Data Controller &amp; Contact</h2>
       <p>
         Developer: SpotBuzz / ReissuTutka<br />
-        Contact email: <button type="button" class="email-reveal" onclick="revealEmail(this)">Show email</button>
+        Contact email: <a href="mailto:jarmo.juntunen+spotbuzz@gmail.com">jarmo.juntunen+spotbuzz@gmail.com</a>
       </p>
 
       <h2>2. Data Stored Locally on Your Device</h2>
@@ -118,22 +106,25 @@
       <ul>
         <li><strong>Place reminder search (OpenStreetMap Nominatim &amp; Overpass API):</strong> When you search for a place name (e.g., a store or pharmacy), the app sends your search query and an approximate search center (rounded to ~110 m) to OpenStreetMap services (<code>nominatim.openstreetmap.org</code>, <code>overpass-api.de</code>, <code>overpass.kumi.systems</code>) to find matching locations within 50 km.</li>
         <li><strong>Map view (OpenStreetMap):</strong> When you open the Map tab, map tiles are loaded from OpenStreetMap (<code>tile.openstreetmap.org</code>). Map data is &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL 1.0).</li>
+        <li><strong>Walking route on map (OpenStreetMap / FOSSGIS Valhalla):</strong> Only when you explicitly tap the walking route (🚶) or refresh button on the Map tab, the app sends your current origin and destination coordinates to <code>valhalla1.openstreetmap.de</code> to compute a pedestrian route. Never triggered automatically or in the background.</li>
         <li><strong>Google Maps link import:</strong> If you explicitly paste or share a Google Maps link into the app, the app resolves that link over HTTPS to extract the place coordinates.</li>
         <li><strong>Voice input:</strong> If you tap Speak, Android's system speech recognition service processes your voice input according to your device's speech settings.</li>
         <li><strong>In-App Purchases (Google Play Billing):</strong> On Google Play builds, optional Pro upgrades are processed securely by Google Play Billing. SpotBuzz does not collect, process, or store your payment card or billing details; only your local Pro entitlement status is cached on-device.</li>
         <li><strong>Voluntary support emails:</strong> If you email our support address, your message is used solely to answer your inquiry and improve the app. Automated triage/drafting tools may assist in categorizing support requests; personal contact details are never published or sold.</li>
+        <li><strong>Public SpotPack web catalog click counter:</strong> On the optional web catalog page (<code>spotbuzz-site/packs/</code>), opening a route increments an anonymous click counter on Cloudflare Workers + KV using only the static route slug. No cookies, IP addresses, location data, or route payloads are stored. The Android app itself sends no analytics.</li>
       </ul>
 
       <h2>5. Data Sharing &amp; Third Parties</h2>
       <p>We do not sell, rent, or trade your personal data. No third-party analytics, crash-reporting, or advertising SDKs are included in the app. External requests are limited strictly to the user-initiated services listed in Section 4.</p>
 
-      <h2>6. Data Retention &amp; Your Rights (GDPR)</h2>
+      <h2>6. Data Retention &amp; Your Rights (GDPR &amp; EU Data Act)</h2>
       <p>Because your data is stored only on your device, you have full control at all times:</p>
       <ul>
         <li>Delete individual places or reminders directly in the app.</li>
-        <li>Clear diagnostic logs at any time in the Logs view.</li>
+        <li>Clear or export diagnostic logs at any time in the Logs view.</li>
         <li>Revoke location or notification permissions in Android Settings.</li>
         <li>Uninstall the app to permanently delete all locally stored data.</li>
+        <li><strong>EU GDPR &amp; EU Data Act (Regulation (EU) 2023/2854):</strong> SpotBuzz applies Privacy by Design with local-only storage, no developer cloud lock-in, and open import formats (KML, GeoJSON, CSV, JSON).</li>
       </ul>
 
       <h2>7. Children's Privacy</h2>
@@ -154,7 +145,7 @@
       <h2>1. Rekisterinpitäjä ja yhteystiedot</h2>
       <p>
         Kehittäjä: SpotBuzz / ReissuTutka<br />
-        Sähköposti: <button type="button" class="email-reveal" onclick="revealEmail(this)">Näytä sähköposti</button>
+        Sähköposti: <a href="mailto:jarmo.juntunen+spotbuzz@gmail.com">jarmo.juntunen+spotbuzz@gmail.com</a>
       </p>
 
       <h2>2. Laitteelle paikallisesti tallennettavat tiedot</h2>
@@ -178,22 +169,25 @@
       <ul>
         <li><strong>Paikkamuistutushaku (OpenStreetMap Nominatim &amp; Overpass API):</strong> Hakiessasi kohdetta nimellä (esim. kauppa tai apteekki) sovellus lähettää hakusanan ja karkean hakukeskipisteen (pyöristetty ~110 m tarkkuuteen) OpenStreetMap-palveluille 50 km säteellä olevien kohteiden löytämiseksi.</li>
         <li><strong>Karttanäkymä (OpenStreetMap):</strong> Karttatiilet ladataan OpenStreetMap-palvelimelta (<code>tile.openstreetmap.org</code>) vain karttasivua katseltaessa (&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL 1.0).</li>
+        <li><strong>Kävelyreititys kartalla (OpenStreetMap / FOSSGIS Valhalla):</strong> Vain kun painat karttasivulla erikseen kävelyreitti- (🚶) tai päivityspainiketta, sovellus lähettää lähtö- ja kohdekoordinaatit osoitteeseen <code>valhalla1.openstreetmap.de</code> kävelyreitin laskemiseksi. Ei käynnisty koskaan automaattisesti tai taustalla.</li>
         <li><strong>Google Maps -linkin tuonti:</strong> Kun jaat tai liität Google Maps -linkin sovellukseen, sovellus avaa linkin HTTPS:llä koordinaattien lukemiseksi.</li>
         <li><strong>Puheentunnistus:</strong> Painaessasi <em>Sanele</em> käytetään Android-laitteen omaa puheentunnistusta.</li>
         <li><strong>Sovelluksen sisäiset ostot (Google Play Billing):</strong> Google Play -versiossa valinnaisen Pro-päivityksen maksutapahtuman käsittelee Google Play Billing. SpotBuzz ei kerää eikä tallenna maksukortti- tai laskutustietojasi; laitteelle tallennetaan vain paikallinen tieto Pro-oikeuden voimassaolosta.</li>
         <li><strong>Vapaaehtoiset tukisähköpostit:</strong> Jos lähetät sähköpostia tukiosoitteeseemme, viestiä käytetään vain vastaamiseen ja sovelluksen kehittämiseen. Tukiviestien luokittelussa ja vastausluonnosten laatimisessa voidaan käyttää apuna automaattista esikäsittelyä; yhteystietojasi ei koskaan julkaista tai myydä.</li>
+        <li><strong>Julkisen SpotPack-verkkokatalogin anonyymi klikkauslaskuri:</strong> Valinnaisella verkkosivulla (<code>spotbuzz-site/packs/</code>) reitin avaaminen kasvattaa anonyymiä klikkauslaskuria Cloudflare Workers + KV -palvelussa käyttäen vain reitin staattista tunnusta. Evästeitä, IP-osoitteita, sijaintitietoja tai reittidataa ei tallenneta. Itse Android-sovellus ei lähetä analytiikkaa.</li>
       </ul>
 
       <h2>5. Tietojen luovutus ja kolmannet osapuolet</h2>
       <p>Emme myy tai vuokraa henkilötietoja. Sovellus ei sisällä kolmannen osapuolen analytiikka-, mainos- tai kaatumisraportointikirjastoja.</p>
 
-      <h2>6. Tietojen säilytys ja oikeutesi (GDPR)</h2>
+      <h2>6. Tietojen säilytys ja oikeutesi (GDPR &amp; EU Data Act)</h2>
       <p>Koska tiedot sijaitsevat vain omalla laitteellasi, hallitset niitä täysin itse:</p>
       <ul>
         <li>Voit poistaa yksittäisiä paikkoja ja muistutuksia sovelluksessa.</li>
-        <li>Voit tyhjentää tapahtumalokin milloin tahansa Loki-näkymästä.</li>
+        <li>Voit tyhjentää tai viedä tapahtumalokin milloin tahansa Loki-näkymästä.</li>
         <li>Voit peruuttaa sijainti- ja ilmoitusluvat Androidin asetuksista.</li>
         <li>Sovelluksen poistaminen poistaa kaikki paikalliset tiedot pysyvästi.</li>
+        <li><strong>EU:n GDPR &amp; Data Act ((EU) 2023/2854):</strong> SpotBuzz noudattaa sisäänrakennettua yksityisyyttä (<em>Privacy by Design</em>) paikallisella tallennuksella, ilman pilvilukitusta ja avoimilla tuontiformaateilla (KML, GeoJSON, CSV, JSON).</li>
       </ul>
 
       <h2>7. Lasten yksityisyys</h2>
@@ -203,16 +197,5 @@
       <p>Päivitämme tätä tietosuojaselostetta tarvittaessa sovelluksen tai lainsäädännön muuttuessa. Ajantasainen versio löytyy aina tästä osoitteesta.</p>
     </section>
   </main>
-  <script>
-    function revealEmail(btn) {
-      var u = [106,97,114,109,111,46,106,117,110,116,117,110,101,110,43,115,112,111,116,98,117,122,122];
-      var d = [103,109,97,105,108,46,99,111,109];
-      var addr = String.fromCharCode.apply(null, u) + String.fromCharCode(64) + String.fromCharCode.apply(null, d);
-      var a = document.createElement('a');
-      a.href = 'mailto:' + addr;
-      a.textContent = addr;
-      btn.replaceWith(a);
-    }
-  </script>
 </body>
 </html>
