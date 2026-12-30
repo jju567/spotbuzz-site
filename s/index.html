@@ -368,6 +368,10 @@
         <a id="nav-privacy" class="osm-link" href="../privacy.html">Privacy</a>
         <button id="btn-en" class="lang-btn active" type="button" onclick="setLang('en')">EN</button>
         <button id="btn-fi" class="lang-btn" type="button" onclick="setLang('fi')">FI</button>
+        <button id="btn-de" class="lang-btn" type="button" onclick="setLang('de')">DE</button>
+        <button id="btn-es" class="lang-btn" type="button" onclick="setLang('es')">ES</button>
+        <button id="btn-fr" class="lang-btn" type="button" onclick="setLang('fr')">FR</button>
+        <button id="btn-sv" class="lang-btn" type="button" onclick="setLang('sv')">SV</button>
       </nav>
     </div>
 
@@ -613,6 +617,159 @@
         aiPrompt: 'Luo SpotBuzz-sovellukselle valmis SpotPack-kohdelista aiheesta:\n[AIHE / KAUPUNKI / REITTI / TEEMAKÄVELY]\n\nPalauta validi JSON täsmälleen tällä SpotPack v1 -rakenteella:\n{\n  "v": 1,\n  "t": "Paketin lyhyt nimi (max 50 merkkiä)",\n  "p": [\n    {\n      "n": "Kohteen nimi",\n      "la": 59.4370,\n      "lo": 24.7454,\n      "r": 100,\n      "d": "Lyhyt, kiinnostava kuvaus, tarina tai rastivihje ääneen luettavaksi (1–2 lausetta, pelkkä teksti)."\n    }\n  ]\n}\n\nSäännöt:\n- "p": 8–20 kohdetta tarkoilla WGS84-koordinaateilla (ei 0.0, 0.0).\n- TÄRKEÄÄ: Tarkista jokaisen kohteen koordinaatit verkkohaulla / OpenStreetMapista / Google Mapsista (5–6 desimaalia, tarkka rakennus — älä koskaan arvaa koordinaatteja ulkomuistista).\n- "r": hälytyssäde metreinä (50–2000; tiivis keskusta/kävelykierros 60–120, automatkalle 500–1500).\n- "d": pelkkää tekstiä ilman HTML-tageja tai markdownia (max 180 merkkiä), itsenäisenä minitarinana, vinkkinä tai rastivihjeenä perille saavuttaessa ääneen luettavaksi.\n- Tulosta JSON yhtenä siistinä koodilohkona (ei kommentteja JSON:n sisällä).\n- Kerro heti koodilohkon jälkeen lyhyesti käyttäjälle, mitä sillä tehdään:\n  1. Kopioi yllä oleva JSON.\n  2. Avaa SpotBuzz -> paina "Maps-linkki" (Tuo linkki tai SpotPack) -> liitä JSON -> paina "Tuo" (kytke Asetuksista Puhutut muistutukset päälle, jos haluat kuulla tarinat ääneen perillä!).\n  3. Tai liitä JSON sivulle https://jju567.github.io/spotbuzz-site/s/ pakataksesi sen jaettavaksi linkiksi.'
       }
     };
+
+    var SUPPORTED_LANGS = ['en', 'fi', 'de', 'es', 'fr', 'sv'];
+    I18N.de = Object.assign({}, I18N.en, {
+      privacy: 'Datenschutz',
+      loading: 'SpotPack wird geladen…',
+      emptyTitle: 'SpotBuzz SpotPack',
+      emptyMeta: 'Kein SpotPack im Link — probiere unten eine Demo aus!',
+      placesMeta: '{n} Orte • Lokal im Browser entschlüsselt',
+      mapLink: 'Karte ↗',
+      invalidTitle: 'Ungültiger SpotPack-Link',
+      invalidMeta: 'Dieser SpotPack-Link konnte nicht entschlüsselt werden.',
+      copyBtn: 'SpotPack-Link kopieren',
+      copiedBtn: 'Kopiert!',
+      openAppBtn: 'In SpotBuzz öffnen',
+      playBtn: 'Bei Google Play laden',
+      dlBtn: '.json herunterladen',
+      demoBtn: 'Demo laden: Oulu Top 10',
+      demoGhostBtn: '👻 Demo: Oulu Geistertour',
+      aboutBtn: 'Über SpotBuzz',
+      explainerHtml: '<strong>Was ist ein SpotPack?</strong> Eine tragbare Sammlung von Orten oder Audio-Rundgängen direkt in diesem Link (ohne Server oder Konto). Öffne es in SpotBuzz — dein Handy kann sogar <strong>jede Beschreibung bei Ankunft vorlesen wie ein CityWalk-Audioguide</strong>, 100 % offline!',
+      note: 'Datenschutz zuerst: Wird lokal aus dem URL-Fragment entschlüsselt. Tippe auf „In SpotBuzz öffnen“ (oder „.json herunterladen“ → Datei importieren).',
+      packerTitle: 'SpotPack aus JSON / KI erstellen',
+      packerDesc: 'Tippe auf „KI-Prompt kopieren“, um eine Liste mit ChatGPT, Gemini oder Claude zu erstellen, und füge das JSON hier ein.',
+      packBtn: 'SpotPack-Link packen',
+      verifyBtn: '🔍 Koordinaten prüfen (OSM)',
+      verifyStopBtn: 'Prüfung stoppen',
+      mapDragHint: 'Tipp: Ziehe eine Markierung auf der Karte, um den Ort genau anzupassen.',
+      badgeOk: '✓ OSM',
+      badgeRefined: '✓ Korrigiert {m} m',
+      badgeWarn: '⚠ Karte prüfen',
+      badgeAdj: '📍 Angepasst',
+      promptBtn: 'KI-Prompt kopieren',
+      promptCopied: 'KI-Prompt kopiert!',
+      clearBtn: 'Leeren',
+      aiDialogCancel: 'Abbrechen',
+      aiDialogCopy: 'Prompt kopieren',
+      guideTitle: 'So nutzt du SpotPack, KI-Listen & Audio-Rundgänge',
+      guidePrivacyTip: '100 % privat & ohne Server: Deine Orte werden direkt im Browser im URL-Fragment (#v1=...) gespeichert.'
+    });
+
+    I18N.es = Object.assign({}, I18N.en, {
+      privacy: 'Privacidad',
+      loading: 'Cargando SpotPack…',
+      emptyTitle: 'SpotBuzz SpotPack',
+      emptyMeta: 'No hay ningún SpotPack en el enlace — ¡prueba una demo abajo!',
+      placesMeta: '{n} lugares • Descodificado localmente en el navegador',
+      mapLink: 'Mapa ↗',
+      invalidTitle: 'Enlace SpotPack no válido',
+      invalidMeta: 'No se pudo descodificar este enlace SpotPack.',
+      copyBtn: 'Copiar enlace SpotPack',
+      copiedBtn: '¡Copiado!',
+      openAppBtn: 'Abrir en SpotBuzz',
+      playBtn: 'Descargar en Google Play',
+      dlBtn: 'Descargar .json',
+      demoBtn: 'Cargar demo: Oulu Top 10',
+      demoGhostBtn: '👻 Demo: Ruta fantasma de Oulu',
+      aboutBtn: 'Sobre SpotBuzz',
+      explainerHtml: '<strong>¿Qué es un SpotPack?</strong> Una colección portátil de lugares o audioguías codificada directamente en este enlace (sin servidor ni cuenta). Ábrelo en SpotBuzz — tu móvil puede incluso <strong>leer en voz alta cada descripción al llegar</strong>, 100 % sin conexión.',
+      note: 'Privacidad primero: Se descodifica localmente desde el fragmento de la URL. Pulsa «Abrir en SpotBuzz» (o «Descargar .json» → Importar archivo).',
+      packerTitle: 'Crear SpotPack desde JSON / IA',
+      packerDesc: 'Pulsa «Copiar prompt IA» para generar una lista con ChatGPT, Gemini o Claude y pega aquí el JSON para crear el enlace.',
+      packBtn: 'Empaquetar enlace SpotPack',
+      verifyBtn: '🔍 Verificar coordenadas (OSM)',
+      verifyStopBtn: 'Detener comprobación',
+      mapDragHint: 'Consejo: Arrastra cualquier pin en el mapa para ajustar su posición exacta.',
+      badgeOk: '✓ OSM',
+      badgeRefined: '✓ Ajustado {m} m',
+      badgeWarn: '⚠ Revisar mapa',
+      badgeAdj: '📍 Ajustado',
+      promptBtn: 'Copiar prompt IA',
+      promptCopied: '¡Prompt IA copiado!',
+      clearBtn: 'Limpiar',
+      aiDialogCancel: 'Cancelar',
+      aiDialogCopy: 'Copiar prompt',
+      guideTitle: 'Cómo usar SpotPack, listas con IA y audioguías',
+      guidePrivacyTip: '100 % privado y sin servidor: Tus lugares se comprimen en el fragmento de la URL (#v1=...) en tu propio navegador.'
+    });
+
+    I18N.fr = Object.assign({}, I18N.en, {
+      privacy: 'Confidentialité',
+      loading: 'Chargement du SpotPack…',
+      emptyTitle: 'SpotBuzz SpotPack',
+      emptyMeta: 'Aucun SpotPack dans le lien — essayez une démo ci-dessous !',
+      placesMeta: '{n} lieux • Décodé localement dans le navigateur',
+      mapLink: 'Carte ↗',
+      invalidTitle: 'Lien SpotPack invalide',
+      invalidMeta: 'Impossible de décoder ce lien SpotPack.',
+      copyBtn: 'Copier le lien SpotPack',
+      copiedBtn: 'Copié !',
+      openAppBtn: 'Ouvrir dans SpotBuzz',
+      playBtn: 'Télécharger sur Google Play',
+      dlBtn: 'Télécharger .json',
+      demoBtn: 'Charger la démo : Oulu Top 10',
+      demoGhostBtn: '👻 Démo : Balade fantôme d’Oulu',
+      aboutBtn: 'À propos de SpotBuzz',
+      explainerHtml: '<strong>Qu’est-ce qu’un SpotPack ?</strong> Une collection portable de lieux ou de balades audio encodée directement dans ce lien (sans serveur ni compte). Ouvrez-le dans SpotBuzz — votre téléphone peut même <strong>lire chaque description à voix haute à votre arrivée</strong>, 100 % hors ligne !',
+      note: 'Confidentialité avant tout : Décodé localement depuis le fragment d’URL. Touchez « Ouvrir dans SpotBuzz » (ou « Télécharger .json » → Importer un fichier).',
+      packerTitle: 'Créer un SpotPack depuis JSON / IA',
+      packerDesc: 'Touchez « Copier le prompt IA » pour générer une liste avec ChatGPT, Gemini ou Claude, puis collez le JSON ici.',
+      packBtn: 'Générer le lien SpotPack',
+      verifyBtn: '🔍 Vérifier les coordonnées (OSM)',
+      verifyStopBtn: 'Arrêter',
+      mapDragHint: 'Astuce : Déplacez un repère sur la carte pour ajuster sa position exacte.',
+      badgeOk: '✓ OSM',
+      badgeRefined: '✓ Corrigé {m} m',
+      badgeWarn: '⚠ Vérifier la carte',
+      badgeAdj: '📍 Ajusté',
+      promptBtn: 'Copier le prompt IA',
+      promptCopied: 'Prompt IA copié !',
+      clearBtn: 'Effacer',
+      aiDialogCancel: 'Annuler',
+      aiDialogCopy: 'Copier le prompt',
+      guideTitle: 'Utiliser SpotPack, les listes IA et les balades audio',
+      guidePrivacyTip: '100 % privé et sans serveur : Vos lieux sont compressés dans le fragment d’URL (#v1=...) directement dans votre navigateur.'
+    });
+
+    I18N.sv = Object.assign({}, I18N.en, {
+      privacy: 'Integritet',
+      loading: 'Laddar SpotPack…',
+      emptyTitle: 'SpotBuzz SpotPack',
+      emptyMeta: 'Inget SpotPack i länken ännu — prova en demo nedan!',
+      placesMeta: '{n} platser • Avkodad lokalt i webbläsaren',
+      mapLink: 'Karta ↗',
+      invalidTitle: 'Ogiltig SpotPack-länk',
+      invalidMeta: 'Kunde inte avkoda denna SpotPack-länk.',
+      copyBtn: 'Kopiera SpotPack-länk',
+      copiedBtn: 'Kopierad!',
+      openAppBtn: 'Öppna i SpotBuzz',
+      playBtn: 'Hämta på Google Play',
+      dlBtn: 'Ladda ner .json',
+      demoBtn: 'Ladda demo: Oulu Top 10',
+      demoGhostBtn: '👻 Demo: Uleåborgs spökvandring',
+      aboutBtn: 'Om SpotBuzz',
+      explainerHtml: '<strong>Vad är ett SpotPack?</strong> En portabel samling platser eller röstguidade promenader inbäddad direkt i denna länk (utan server eller konto). Öppna den i SpotBuzz — din telefon kan till och med <strong>läsa upp varje beskrivning vid ankomst</strong>, helt offline!',
+      note: 'Integritet först: Avkodas lokalt från URL-fragmentet i din webbläsare. Tryck på ”Öppna i SpotBuzz” (eller ”Ladda ner .json” → Importera fil).',
+      packerTitle: 'Skapa SpotPack från JSON / AI',
+      packerDesc: 'Tryck på ”Kopiera AI-prompt” för att skapa en lista med ChatGPT, Gemini eller Claude och klistra in JSON här.',
+      packBtn: 'Packa SpotPack-länk',
+      verifyBtn: '🔍 Verifiera koordinater (OSM)',
+      verifyStopBtn: 'Stoppa kontroll',
+      mapDragHint: 'Tips: Dra en nål på kartan för att finjustera den exakta platsen.',
+      badgeOk: '✓ OSM',
+      badgeRefined: '✓ Justerad {m} m',
+      badgeWarn: '⚠ Kolla kartan',
+      badgeAdj: '📍 Justerad',
+      promptBtn: 'Kopiera AI-prompt',
+      promptCopied: 'AI-prompt kopierad!',
+      clearBtn: 'Rensa',
+      aiDialogCancel: 'Avbryt',
+      aiDialogCopy: 'Kopiera prompt',
+      guideTitle: 'Så använder du SpotPack, AI-listor & ljudvandringar',
+      guidePrivacyTip: '100 % privat & utan server: Dina platser komprimeras direkt i URL-fragmentet (#v1=...) i webbläsaren.'
+    });
 
     var currentLang = 'en';
     var currentPack = null;
@@ -1021,10 +1178,12 @@
     }
 
     function setLang(lang) {
-      currentLang = lang === 'fi' ? 'fi' : 'en';
+      currentLang = SUPPORTED_LANGS.indexOf(lang) !== -1 ? lang : 'en';
       document.documentElement.lang = currentLang;
-      document.getElementById('btn-en').classList.toggle('active', currentLang === 'en');
-      document.getElementById('btn-fi').classList.toggle('active', currentLang === 'fi');
+      SUPPORTED_LANGS.forEach(function(code) {
+        var btn = document.getElementById('btn-' + code);
+        if (btn) btn.classList.toggle('active', currentLang === code);
+      });
       try { localStorage.setItem('spotbuzz_lang', currentLang); } catch (_) {}
 
       var t = I18N[currentLang];
@@ -1502,8 +1661,15 @@
     window.addEventListener('hashchange', decodeSpotPack);
     var savedLang = null;
     try { savedLang = localStorage.getItem('spotbuzz_lang'); } catch (_) {}
-    if (savedLang === 'fi' || (!savedLang && navigator.language && navigator.language.toLowerCase().startsWith('fi'))) {
-      setLang('fi');
+    var urlLang = null;
+    try { urlLang = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase().slice(0, 2); } catch (_) {}
+    var navLang = (navigator.language || '').toLowerCase().slice(0, 2);
+    if (SUPPORTED_LANGS.indexOf(urlLang) !== -1) {
+      setLang(urlLang);
+    } else if (SUPPORTED_LANGS.indexOf(savedLang) !== -1) {
+      setLang(savedLang);
+    } else if (SUPPORTED_LANGS.indexOf(navLang) !== -1) {
+      setLang(navLang);
     } else {
       setLang('en');
     }
